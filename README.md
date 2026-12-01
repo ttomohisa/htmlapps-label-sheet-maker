@@ -227,6 +227,8 @@ Bug reports and feature proposals are welcome through GitHub Issues. See [CONTRI
 
 ## License
 
+Open **Usage & notes → About this app** to find the version, build time (UTC) and full MIT license.
+
 Copyright © 2026 ttomohisa
 
 Licensed under the [MIT License](LICENSE).

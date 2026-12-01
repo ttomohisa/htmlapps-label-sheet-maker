@@ -542,10 +542,11 @@ Physical printer alignment, paper feed tolerances, and scan reliability still re
 - This is display-only: keep the unfinished input, last committed layout, label elements, used slots, history, persistence, project-save and PDF guards unchanged. Correcting a draft restores the numeric measurement through the existing commit flow.
 - Apply the same behavior in Japanese/English and mm/in, and verify source, readable, root-download and restored self-extract variants.
 
-## Shared mobile footer and Help build information
+## App information and footer
 
 - Hide only the informational page footer at the existing smartphone breakpoint (600px); preserve functional bottom navigation/actions and Help controls.
-- The existing build-information disclosure is the final item inside the scrollable Help body, retaining its metadata IDs, population, and desktop/mobile availability.
+- Keep the header free of version text. The desktop footer shows the version, MIT License and the app’s GitHub link.
+- The final disclosure in Help shows the version, license and UTC build time in both languages. The complete MIT license is available in a nested disclosure offline.
 
 - Mobile selection actions update on every step change, preserving the selected element. Compact action row; on the narrowest phones use the fixed selection bar without duplicate canvas controls. Mobile image selection offers photo or file only after Add image; desktop opens its file picker directly. Shorten data-drop and output copy.
 

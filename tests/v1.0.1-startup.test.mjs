@@ -35,7 +35,7 @@ function boot(language, savedLanguage=null){
   while(frames.length)frames.shift()();
   return {ids,window,document,storage};
 }
-for(const language of ['en','ja'])test(`complete ${language} application initializes controls, translation, preview, and editing`,()=>{const {ids,window}=boot(language);assert.equal(ids.get('versionBadge').textContent,`v${config.version}`);assert.equal(ids.get('labelWidth').value,'66');assert.equal(ids.get('columns').value,'3');assert.equal(ids.get('saveGeneratedPdf').disabled,true);assert.ok(ids.get('paperPreviewSvg').childNodes.length>24);assert.ok(ids.get('paperPage').classList.contains('is-active'));assert.ok(window.AppToast);ids.get('addTextButton').listeners.get('click')();assert.equal(ids.get('editorEmpty').hidden,true);ids.get('languageButton').listeners.get('click')();assert.equal(ids.get('languageButton').textContent,language==='en'?'EN':'JA');});
+for(const language of ['en','ja'])test(`complete ${language} application initializes controls, translation, preview, and editing`,()=>{const {ids,window}=boot(language);assert.equal(ids.get('footerVersion').textContent,`v${config.version}`);assert.equal(ids.get('labelWidth').value,'66');assert.equal(ids.get('columns').value,'3');assert.equal(ids.get('saveGeneratedPdf').disabled,true);assert.ok(ids.get('paperPreviewSvg').childNodes.length>24);assert.ok(ids.get('paperPage').classList.contains('is-active'));assert.ok(window.AppToast);ids.get('addTextButton').listeners.get('click')();assert.equal(ids.get('editorEmpty').hidden,true);ids.get('languageButton').listeners.get('click')();assert.equal(ids.get('languageButton').textContent,language==='en'?'EN':'JA');});
 
 // Removing the finite-number display guard must expose NaN/Infinity here.
 // Run the real input/change/blur handlers and complete application renderer.
@@ -94,7 +94,7 @@ for(const initialLanguage of ['ja','en'])test(`${initialLanguage}: header labels
     assert.equal(button.title,hint);
     assert.equal(document.documentElement.lang,language);
     assert.equal(document.querySelector('[data-i18n="localBadge"]').textContent,language==='ja'?'完全ローカル処理':'Fully local processing');
-    assert.equal(ids.get('versionBadge').textContent,`v${config.version}`);
+    assert.equal(ids.get('footerVersion').textContent,`v${config.version}`);
     button.listeners.get('click')();
   }
   button.listeners.get('click')();
@@ -102,8 +102,8 @@ for(const initialLanguage of ['ja','en'])test(`${initialLanguage}: header labels
   assert.equal(restored.document.documentElement.lang,initialLanguage==='ja'?'en':'ja');
   assert.equal(restored.ids.get('languageButton').textContent,initialLanguage==='ja'?'JA':'EN');
 });
-test('initial Japanese header matches its canonical version and target language',()=>{
-  assert.equal(source.match(/id="versionBadge">([^<]+)</)[1],`v${config.version}`);
+test('initial footer version and Japanese language switch match the config',()=>{
+  assert.equal(source.match(/id="footerVersion">([^<]+)</)[1],`v${config.version}`);
   const button=source.match(/<button[^>]*id="languageButton"[^>]*>[^<]*<\/button>/)[0];
   assert.match(button,/>EN<\/button>/);
   assert.match(button,/aria-label="英語に切り替え"/);

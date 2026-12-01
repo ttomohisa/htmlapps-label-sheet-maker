@@ -198,7 +198,7 @@ async function main() {
             if (await page.locator('html').getAttribute('lang') !== language) await page.locator('#languageButton').click();
             await page.locator('#languageButton').click();await page.locator('#languageButton').click();
             assert.equal(await page.locator('html').getAttribute('lang'),language,label+': repeated language toggles');
-            for(const id of ['buildVersion','builtAt','dependencyCount']){assert.equal(await page.locator('#'+id).count(),1,label+': unique metadata after toggles');assert.ok(!['','—','-'].includes((await page.locator('#'+id).textContent()).trim()),label+': populated metadata after toggles');}
+            for(const id of ['buildVersion','builtAt','appLicenseText']){assert.equal(await page.locator('#'+id).count(),1,label+': unique metadata after toggles');assert.ok(!['','—','-'].includes((await page.locator('#'+id).textContent()).trim()),label+': populated metadata after toggles');}
             assert.equal(await page.locator('[data-i18n="localBadge"]').textContent(), language === 'en' ? 'Fully local processing' : '完全ローカル処理', label);
             assert.equal(await page.locator('.local-badge').isVisible(),width>820,label+': local badge hidden at narrow-layout breakpoint');
             if(width>820) assert.ok(await page.locator('.local-badge').evaluate(el => {
@@ -210,6 +210,9 @@ async function main() {
             }), label + ': badge text fits');
             assert.equal(await page.locator('main #buildVersion').count(), 0, label);
             assert.equal(await page.locator('footer').isVisible(), width > 600, label);
+            assert.equal(await page.locator('footer a').getAttribute('href'), 'https://github.com/ttomohisa/htmlapps-label-sheet-maker', label);
+            assert.equal(await page.locator('#footerVersion').textContent(), 'v' + await page.locator('#buildVersion').textContent(), label);
+            assert.equal(await page.locator('[data-i18n="buildInfo"]').textContent(), language === 'ja' ? 'アプリ情報' : 'About this app', label);
             await prepareApp(page, width, label);
             const intro = page.locator('.page-intro');
             assert.equal(await intro.isVisible(), true, label + ': introduction on Paper');
@@ -327,19 +330,25 @@ async function main() {
             assert.ok(await body.evaluate(el => el.lastElementChild.contains(document.querySelector('#buildVersion'))), label + ': build is final body child');
             assert.equal(await page.locator(buildSelector).count(), 1, label);
             assert.equal(await page.locator(buildSelector).isVisible(), true, label);
-            for (const id of ['buildVersion', 'builtAt', 'dependencyCount']) assert.equal(await page.locator('#' + id).count(), 1, label);
+            for (const id of ['buildVersion', 'builtAt', 'appLicenseText']) assert.equal(await page.locator('#' + id).count(), 1, label);
 
             if (await page.locator(buildSelector).getAttribute('open') === null) {
-              const summary = page.locator(buildSelector).locator('summary');
+              const summary = page.locator(buildSelector).locator(':scope > summary');
               await summary.focus();
               await page.keyboard.press('Enter');
               assert.equal(await page.locator(buildSelector).getAttribute('open'), '', label);
               assert.notEqual(await page.locator('#buildVersion').innerText(), '—', label);
               assert.match(await page.locator('#builtAt').innerText(), /\d{4}/, label + ': populated build timestamp');
             }
-            // This existing modal uses the dialog itself as its scroll container.
+            const license = page.locator('.license-details');
+            const licenseToggle = license.locator('summary');
+            await licenseToggle.focus();
+            await page.keyboard.press('Enter');
+            assert.equal(await page.locator('#appLicenseText').isVisible(), true, label);
+            await page.keyboard.press('Enter');
+            assert.equal(await license.getAttribute('open'), null, label);
             await page.locator('#helpDialog').evaluate(el => { el.scrollTop = el.scrollHeight; });
-            const finalItem = page.locator('#dependencyCount');
+            const finalItem = licenseToggle;
             const finalBox = await finalItem.boundingBox(), bodyBox = await body.boundingBox();
             console.log('GEOMETRY ' + label + ' ' + JSON.stringify({ finalBox, bodyBox, viewportHeight: height }));
             assert.ok(finalBox && bodyBox && finalBox.y >= 0 && finalBox.y + finalBox.height <= height && finalBox.y >= bodyBox.y - 1 && finalBox.y + finalBox.height <= bodyBox.y + bodyBox.height + 1, label + ': final Help item reachable');
