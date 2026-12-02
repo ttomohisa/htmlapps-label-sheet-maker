@@ -9,7 +9,7 @@
 5. In Label, add a text element and confirm the full frame shows a move cursor, corner handles show diagonal resize cursors, and clicking the element moves focus to the label canvas.
 6. With an element selected, confirm the contextual icon actions above the canvas can duplicate, bring forward, send backward, and delete it. Confirm Delete / Backspace removes the selection and Esc deselects it.
 7. Confirm the expanded local/system font list is available and changing the font updates the label without any font download.
-8. Use both the canvas “Merge data” shortcut and the left-side data guide to reach CSV / TSV / pasted-table data merge; confirm row navigation and data-field insertion work.
+8. Use the Label print-method selector and the canvas “Merge data” shortcut to reach the import controls. Load CSV / TSV or paste a table, add a column, then switch rows from the label preview.
 9. Add PNG / JPEG / WebP, QR Code, Code 128, and Code 39 elements; confirm move, resize, duplicate, layering, Undo, and Redo still work.
 10. In Sheet, mark arbitrary positions used and confirm placement skips those positions. Confirm page 2 and later are treated as fresh sheets.
 11. In Output, set X/Y calibration values and confirm the final preview moves by the same offset.
@@ -40,7 +40,7 @@ All user data and PDF generation remain local to the browser. The readable stand
 
 - Select overlapping elements from Elements; replace a PNG/JPEG/WebP image and check frame geometry, ordering, and Undo.
 - Fit the canvas at narrow and wide viewport sizes; check rounded dimension display does not change an untouched saved value.
-- Load malformed CSV/TSV and confirm the previous data survives. Expand Import settings and try a manual delimiter.
+- With data loaded and custom quantities set, try a malformed or header-only file and confirm the previous rows and quantities survive. Reparse the same table with an explicit encoding and delimiter and confirm the preview row and quantities stay in place.
 - Drag across first-sheet positions, Undo, then navigate away or change language during a gesture. No incomplete selection may be committed. Check later-page scrolling.
 - Run Check before printing against empty text, overflowing text, an invalid barcode, a missing field and an offset beyond the paper; select an issue to navigate to the relevant row/element.
 - Verify autosave is off by default. Enable, reload, restore, then turn off and confirm the recovery entry is removed. Test quota/blocked storage, and a second tab changing the saved work during confirmation. Recovery is not a replacement for a portable project file.

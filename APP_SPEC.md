@@ -239,7 +239,7 @@ File decoding supports UTF-8, UTF-8 BOM, and Shift_JIS. Auto detection prefers a
 
 CSV parsing supports quoted fields, embedded delimiters, escaped double quotes, and embedded line breaks. TSV is selected automatically when tabs outside quotes dominate the first logical record; users can also explicitly choose comma or tab.
 
-The first row is used as column names. Empty or duplicate names are normalized without discarding source columns, for example `column_3` and `name_2`.
+The first row is used as column names and at least one data row is required. Empty and header-only imports leave the current data intact. Changing the encoding or delimiter for the same file preserves per-row quantities and the current preview row when the parsed table is identical. If the parsed table changes, each row starts at one copy. Empty or duplicate names are normalized without discarding source columns, for example `column_3` and `name_2`.
 
 ### 7.4 Data preview and row navigation
 
@@ -399,7 +399,7 @@ The most common selected-element actions — duplicate, bring front, send back, 
 
 The font selector remains network-free and uses system/local font stacks. In addition to generic Gothic, Mincho, monospace, and system choices, v0.8 exposes Meiryo, Yu Gothic, Yu Mincho, Hiragino Kaku Gothic, Hiragino Mincho, and rounded-Gothic fallbacks. Missing fonts fall back locally; the app never downloads fonts.
 
-Merge-data setup has a visible card in the Label tools plus a canvas-toolbar shortcut. Activating either entry switches to merge mode and moves the user directly to the CSV / TSV / pasted-table controls. Loaded row and column counts remain visible near the entry point.
+The print-method selector in Label and the Merge data button in the canvas toolbar open the import controls. Once a table is loaded, show its row and column counts and one button per column with a sample value. View label moves to the canvas, where the user can change the preview row.
 
 ### v0.8 acceptance criteria
 
