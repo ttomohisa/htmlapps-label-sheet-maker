@@ -215,7 +215,7 @@ async function main() {
             assert.equal(await page.locator('[data-i18n="buildInfo"]').textContent(), language === 'ja' ? 'アプリ情報' : 'About this app', label);
             await prepareApp(page, width, label);
             const intro = page.locator('.page-intro');
-            assert.equal(await intro.isVisible(), true, label + ': introduction on Paper');
+            assert.equal(await intro.isVisible(), width > 820, label + ': local badge container on Paper');
             assert.equal(await intro.locator('h1').count(), 0, label + ': no redundant hero heading');
             const project = page.locator('#projectDropZone');
             const summary = project.locator('summary');
