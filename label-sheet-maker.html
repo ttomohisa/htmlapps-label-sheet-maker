@@ -171,16 +171,6 @@
     .editor-data-button:hover { border-color:var(--accent); }
     .editor-data-button svg { width:17px; height:17px; flex:0 0 auto; }
     .label-editor-svg:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 28%,transparent); outline-offset:5px; }
-    .data-guide-card { margin-bottom:12px; padding:0 0 12px; border-bottom:1px solid var(--line); background:transparent; }
-    .data-guide-head { display:flex; align-items:flex-start; gap:9px; }
-    .data-guide-icon { width:30px; height:30px; flex:0 0 auto; display:grid; place-items:center; color:var(--accent); }
-    .data-guide-icon svg { width:18px; height:18px; }
-    .data-guide-copy { min-width:0; }
-    .data-guide-copy strong { display:block; color:var(--accent); font-size:12px; }
-    .data-guide-copy span { display:block; margin-top:2px; color:var(--muted); font-size:10px; line-height:1.45; }
-    .data-guide-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; }
-    .data-guide-status { min-width:0; color:var(--muted); font-size:9px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .data-guide-status.has-data { color:var(--accent); font-weight:800; }
     .data-section.is-target { animation:data-section-pulse 1.1s ease-out; }
     @keyframes data-section-pulse { 0% { box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 28%,transparent); } 45% { box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 12%,transparent); } 100% { box-shadow:0 0 0 0 transparent; } }
     .zoom-control { display:flex; align-items:center; gap:7px; min-width:0; }
@@ -249,11 +239,21 @@
     .data-preview th,.data-preview td { max-width:120px; padding:6px 7px; border-bottom:1px solid var(--line); overflow:hidden; text-overflow:ellipsis; text-align:left; }
     .data-preview th { position:sticky; top:0; background:var(--surface-muted); font-weight:800; }
     .data-preview tr:last-child td { border-bottom:0; }
-    .data-row-nav { display:grid; grid-template-columns:36px minmax(0,1fr) 36px; gap:6px; align-items:center; margin-top:9px; }
+    .data-row-nav { display:grid; grid-template-columns:auto 40px minmax(42px,70px) 40px auto; justify-content:center; font-size:12px; gap:6px; align-items:center; margin-top:9px; }
     .data-row-nav button { min-height:36px; border:1px solid var(--line); border-radius:9px; background:var(--surface); cursor:pointer; }
+    .data-row-nav[hidden] { display:none; }
     .data-row-nav input { width:100%; min-width:0; min-height:36px; padding:6px 8px; border:1px solid var(--line); border-radius:9px; text-align:center; }
     .data-field-list { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
     .data-field-button { max-width:100%; min-height:34px; padding:5px 8px; border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line)); border-radius:8px; color:var(--accent); background:var(--accent-soft); cursor:pointer; font-size:10px; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .data-field-button { display:grid; gap:2px; text-align:left; min-width:0; min-height:44px; font-size:12px; }
+    .data-field-button span { overflow:hidden; text-overflow:ellipsis; }
+    .data-field-sample { color:var(--muted); font-weight:400; }
+    .data-field-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr)); }
+    .data-preview tr[aria-current="true"] { background:var(--accent-soft); }
+    .data-section { min-width:0; scroll-margin-top:calc(var(--header-height) + 12px); }
+    .data-status { overflow-wrap:anywhere; }
+    #showMergeCanvas { margin-top:8px; }
+    #mergeImport > summary { margin-bottom:8px; }
     .data-field-button:hover { border-color:var(--accent); }
     .source-badge { display:inline-flex; margin-top:6px; padding:3px 6px; border-radius:999px; color:var(--accent); background:var(--accent-soft); font-size:9px; font-weight:800; }
     .sheet-grid { display:grid; grid-template-columns:minmax(280px,.68fr) minmax(440px,1.32fr); gap:16px; align-items:start; }
@@ -685,26 +685,8 @@
         <section class="panel editor-side-panel tools">
           <div class="panel-head"><h2 id="labelPageTitle" data-i18n="labelEditorTitle">ラベル編集</h2></div>
           <div class="panel-body">
-            <div class="data-guide-card">
-              <div class="data-guide-head"><span class="data-guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9h17M9 4v16M15 4v16"/></svg></span><div class="data-guide-copy"><strong data-i18n="dataGuideTitle">CSVや表データを差し込む</strong><span data-i18n="dataGuideBody">列を読み込むと、名前・価格・住所などをデータ項目としてラベルへ追加できます。</span></div></div>
-              <div class="data-guide-actions"><span class="data-guide-status" id="dataGuideStatus" data-i18n="dataGuideEmpty">データ未設定</span><button class="button small" type="button" data-open-data-section data-i18n="dataGuideAction">差し込みデータを設定</button></div>
-            </div>
-            <div class="editor-tool-list">
-              <button class="editor-tool-button" id="addTextButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M12 5v14M8 19h8"/></svg><span data-i18n="addText">テキストを追加</span></button>
-              <button class="editor-tool-button" id="addImageButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m5.5 17 4.2-4.2 3.1 3.1 2.2-2.2 3.5 3.3"/></svg><span data-i18n="addImage">画像を追加</span></button>
-              <button class="editor-tool-button" id="addQrButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v4h-2zM14 18h4v2h-4z"/></svg><span data-i18n="addQr">QRコードを追加</span></button>
-              <button class="editor-tool-button" id="addCode128Button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M16 6v12M20 6v12"/><path d="M11.8 6v12M18.2 6v12" stroke-width=".8"/></svg><span data-i18n="addCode128">Code 128を追加</span></button>
-              <button class="editor-tool-button" id="addCode39Button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M6.5 6v12M10 6v12M13 6v12M17.5 6v12M20 6v12"/></svg><span data-i18n="addCode39">Code 39を追加</span></button>
-              <div class="extra-tool-row"><select id="shapeKindSelect" data-i18n-aria-label="shapeKind" aria-label="図形の種類"><option value="rect" data-i18n="shapeRect">四角形</option><option value="rounded" data-i18n="shapeRounded">角丸四角形</option><option value="ellipse" data-i18n="shapeEllipse">円・楕円</option><option value="line" data-i18n="shapeLine">直線</option></select><button class="button small" id="addShapeButton" type="button" data-i18n="addShape">図形を追加</button></div>
-              <div class="extra-tool-row"><select id="extraCodeKind" data-i18n-aria-label="barcodeFormat" aria-label="バーコード形式"><option value="ean13">JAN / EAN-13</option><option value="ean8">JAN / EAN-8</option><option value="upca">UPC-A</option><option value="itf">ITF</option></select><button class="button small" id="addExtraCodeButton" type="button" data-i18n="addBarcode">追加</button></div>
-            </div>
-            <details class="editor-disclosure" id="elementListDetails"><summary><span data-i18n="elementList">要素一覧</span><span id="elementListCount" class="disclosure-count">0</span></summary><div id="elementList" class="element-list"></div></details>
-            <input class="sr-only" id="imageFileInput" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp">
-            <input class="sr-only" id="imageFileFallbackInput" type="file">
-
             <div class="data-section">
-              <p class="data-section-title" data-i18n="dataModeTitle">印刷内容</p>
-              <div class="field"><label for="dataModeSelect" data-i18n="dataModeLabel">モード</label><select id="dataModeSelect"><option value="repeat" data-i18n="modeRepeat">同じラベルを繰り返す</option><option value="merge" data-i18n="modeMerge">データを差し込む</option></select></div>
+              <div class="field"><label for="dataModeSelect" data-i18n="printMethod">印刷方法</label><select id="dataModeSelect"><option value="repeat" data-i18n="modeRepeat">同じラベルを繰り返す</option><option value="merge" data-i18n="modeMerge">データを差し込む</option></select></div>
               <details class="editor-disclosure" id="serialDetails"><summary data-i18n="serialTitle">連番を作成</summary>
                 <div class="field-grid" style="margin-top:8px">
                   <div class="field"><label for="serialStart" data-i18n="serialStart">開始番号</label><input id="serialStart" type="number" min="0" max="999999999999" step="1" value="1"></div>
@@ -721,7 +703,8 @@
             </div>
 
             <div class="data-section" id="dataSection">
-              <p class="data-section-title" data-i18n="dataSourceTitle">差し込みデータ</p>
+              <div class="data-status" id="dataStatus" data-i18n="dataEmpty">まだデータを読み込んでいません。</div>
+              <details id="mergeImport" class="editor-disclosure" open><summary id="mergeImportTitle">表を読み込む</summary>
               <label class="data-drop-zone" id="dataDropZone" for="dataFileInput"><strong data-i18n="dataDropTitle">CSV / TSVをドロップ</strong><span data-i18n="dataDropBody">またはファイルを選択</span></label>
               <input class="sr-only" id="dataFileInput" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain">
               <details class="editor-disclosure data-options" id="dataOptions"><summary data-i18n="dataOptions">読み込み設定</summary>
@@ -730,22 +713,37 @@
               </details>
               <div class="field" style="margin-top:8px"><label for="pasteDataInput" data-i18n="pasteDataLabel">表を貼り付け</label><textarea class="data-paste" id="pasteDataInput" data-i18n-placeholder="pasteDataPlaceholder" placeholder="name&#9;price&#10;Mug&#9;1980"></textarea></div>
               <button class="button" id="pasteDataButton" type="button" style="width:100%;margin-top:7px" data-i18n="usePastedData">貼り付けた表を使う</button>
-              <div class="data-status" id="dataStatus" data-i18n="dataEmpty">まだデータを読み込んでいません。</div>
+              </details>
+              <div id="dataFieldArea" hidden><p class="data-section-title" style="margin-top:12px" data-i18n="addDataField">ラベルに追加する列</p><div class="data-field-list" id="dataFieldList"></div><button type="button" class="button small" id="showMergeCanvas" data-i18n="showMergeCanvas">ラベルを確認</button></div>
               <div class="data-preview-wrap" id="dataPreview" hidden><table class="data-preview"><thead id="dataPreviewHead"></thead><tbody id="dataPreviewBody"></tbody></table></div>
-              <div class="data-row-nav" id="dataRowNav" hidden><button id="dataRowPrev" type="button" data-i18n-aria-label="previousRow" aria-label="前の行">←</button><input id="dataRowIndex" type="number" min="1" step="1" value="1" inputmode="numeric" data-i18n-aria-label="rowNumber" aria-label="行番号"><button id="dataRowNext" type="button" data-i18n-aria-label="nextRow" aria-label="次の行">→</button></div>
               <details class="editor-disclosure" id="quantityDetails" hidden><summary data-i18n="quantityTitle">行ごとの印刷枚数</summary>
                 <div class="field" style="margin-top:8px"><label for="rowQuantity" data-i18n="rowQuantity">表示中の行の枚数（0で除外）</label><input id="rowQuantity" type="number" min="0" max="10000" step="1" value="1" inputmode="numeric"></div>
                 <div class="field" style="margin-top:8px"><label for="quantityColumn" data-i18n="quantityColumn">枚数に使う列</label><select id="quantityColumn"></select></div>
                 <div class="batch-actions"><button class="button small" id="applyQuantityColumn" type="button" data-i18n="applyQuantityColumn">列から設定</button><button class="button small" id="resetQuantities" type="button" data-i18n="resetQuantities">全行1枚に戻す</button></div>
                 <p class="batch-note" id="quantityTotal" aria-live="polite"></p>
               </details>
-              <div id="dataFieldArea" hidden><p class="data-section-title" style="margin-top:12px" data-i18n="addDataField">データ項目を追加</p><div class="data-field-list" id="dataFieldList"></div></div>
+
             </div>
+            <div class="editor-tool-list">
+              <button class="editor-tool-button" id="addTextButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M12 5v14M8 19h8"/></svg><span data-i18n="addText">テキストを追加</span></button>
+              <button class="editor-tool-button" id="addImageButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m5.5 17 4.2-4.2 3.1 3.1 2.2-2.2 3.5 3.3"/></svg><span data-i18n="addImage">画像を追加</span></button>
+              <button class="editor-tool-button" id="addQrButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v4h-2zM14 18h4v2h-4z"/></svg><span data-i18n="addQr">QRコードを追加</span></button>
+              <button class="editor-tool-button" id="addCode128Button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M16 6v12M20 6v12"/><path d="M11.8 6v12M18.2 6v12" stroke-width=".8"/></svg><span data-i18n="addCode128">Code 128を追加</span></button>
+              <button class="editor-tool-button" id="addCode39Button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M6.5 6v12M10 6v12M13 6v12M17.5 6v12M20 6v12"/></svg><span data-i18n="addCode39">Code 39を追加</span></button>
+              <div class="extra-tool-row"><select id="shapeKindSelect" data-i18n-aria-label="shapeKind" aria-label="図形の種類"><option value="rect" data-i18n="shapeRect">四角形</option><option value="rounded" data-i18n="shapeRounded">角丸四角形</option><option value="ellipse" data-i18n="shapeEllipse">円・楕円</option><option value="line" data-i18n="shapeLine">直線</option></select><button class="button small" id="addShapeButton" type="button" data-i18n="addShape">図形を追加</button></div>
+              <div class="extra-tool-row"><select id="extraCodeKind" data-i18n-aria-label="barcodeFormat" aria-label="バーコード形式"><option value="ean13">JAN / EAN-13</option><option value="ean8">JAN / EAN-8</option><option value="upca">UPC-A</option><option value="itf">ITF</option></select><button class="button small" id="addExtraCodeButton" type="button" data-i18n="addBarcode">追加</button></div>
+            </div>
+            <details class="editor-disclosure" id="elementListDetails"><summary><span data-i18n="elementList">要素一覧</span><span id="elementListCount" class="disclosure-count">0</span></summary><div id="elementList" class="element-list"></div></details>
+            <input class="sr-only" id="imageFileInput" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp">
+            <input class="sr-only" id="imageFileFallbackInput" type="file">
+
+
 
           </div>
         </section>
 
         <section class="panel label-canvas-panel" data-i18n-aria-label="labelCanvasAria" aria-label="ラベル編集キャンバス">
+              <div class="data-row-nav" id="dataRowNav" hidden><label for="dataRowIndex" data-i18n="previewRecord">表示する行</label><button id="dataRowPrev" type="button" data-i18n-aria-label="previousRow" aria-label="前の行">←</button><input id="dataRowIndex" type="number" min="1" step="1" value="1" inputmode="numeric" data-i18n-aria-label="rowNumber" aria-label="行番号"><button id="dataRowNext" type="button" data-i18n-aria-label="nextRow" aria-label="次の行">→</button><span id="mergeRowTotal"></span></div>
           <div class="canvas-metric" id="labelCanvasMetric">—</div>
           <div class="editor-toolbar">
             <div class="editor-toolbar-group">
@@ -1047,7 +1045,7 @@ SOFTWARE.</pre>
     (() => {
       'use strict';
       const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Label Sheet Maker","nameJa":"ラベルシート作成","slug":"label-sheet-maker","version":"1.3.1","description":"Create precise label sheets with local data merge, images, codes, used-position selection, print calibration, print-ready PDF output, portable project files, and a keyboard/touch-friendly label editor.","descriptionJa":"ラベル用紙を実寸で設定し、差し込みデータ・画像・コード・使いかけ位置・印刷補正を反映した印刷用PDFと作業ファイルを、操作しやすいラベル編集UIでブラウザー内に作成します。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-label-sheet-maker"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-02T10:45:13.9700726Z","app":{"name":"Label Sheet Maker","slug":"label-sheet-maker","version":"1.3.1"},"dependencies":[]};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-02T10:50:48.9112732Z","app":{"name":"Label Sheet Maker","slug":"label-sheet-maker","version":"1.3.1"},"dependencies":[]};
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const blobUrls = new Set();
       const assetByteCache = new Map();
@@ -1531,8 +1529,8 @@ SOFTWARE.</pre>
         labelEditorTitle:'ラベル編集',addText:'テキストを追加',shortcutUndo:'元に戻す',shortcutDelete:'削除',shortcutMove:'微移動',
         labelCanvasAria:'ラベル編集キャンバス',zoomLabel:'ズーム',panMode:'キャンバスを移動',safeArea:'安全余白',editorEmptyTitle:'まだ内容がありません',editorEmptyBody:'「テキストを追加」から1枚目の要素を置けます。',
         inspectorTitle:'要素設定',inspectorEmpty:'キャンバス上の要素を選択してください。',textContent:'文字',textStyle:'文字スタイル',fontFamily:'書体',fontSize:'文字サイズ',fontSans:'ゴシック',fontSerif:'明朝',fontMono:'等幅',fontSystem:'システム',hAlign:'横位置',vAlign:'縦位置',alignLeft:'左',alignCenter:'中央',alignRight:'右',alignTop:'上',alignMiddle:'中央',alignBottom:'下',bold:'太字',wrap:'折り返す',positionSize:'位置とサイズ',width:'幅',height:'高さ',elementActions:'要素操作',duplicate:'複製',bringFront:'前面へ',sendBack:'背面へ',deleteElement:'削除',redo:'やり直す',defaultText:'テキスト',
-        dataModeTitle:'印刷内容',dataModeLabel:'モード',modeRepeat:'同じラベルを繰り返す',modeMerge:'データを差し込む',repeatCount:'印刷枚数',dataSourceTitle:'差し込みデータ',dataDropTitle:'CSV / TSVをドロップ',dataDropBody:'またはファイルを選択',encoding:'文字コード',encodingAuto:'自動判定',pasteDataLabel:'表を貼り付け',pasteDataPlaceholder:'name\tprice\nMug\t1980',usePastedData:'貼り付けた表を使う',dataEmpty:'まだデータを読み込んでいません。',dataLoaded:'{name} · {rows} 行 / {cols} 列',pastedData:'貼り付けデータ',previousRow:'前の行',nextRow:'次の行',rowNumber:'行番号',addDataField:'データ項目を追加',contentSource:'内容',sourceFixed:'固定文字',sourceField:'データ項目',dataField:'データ項目',noDataFields:'データ項目なし',dataLoadedToast:'{rows} 行のデータを読み込みました',dataParseEmpty:'列またはデータ行を確認してください',dataParseFailed:'データを解析できませんでした',dataReadFailed:'ファイルを読み込めませんでした',pasteDataEmpty:'貼り付ける表データを入力してください',loadDataFirst:'先にCSVまたは表データを読み込んでください',
-        helpStep2:'「ラベル」で固定文字を配置するか、CSV / TSV / 表データを読み込んで列をデータ項目として追加します。',helpStep3:'行を切り替えて差し込み結果を確認し、ドラッグ・四隅リサイズ・数値入力で位置とサイズを調整します。',helpPrivacyBody:'入力した寸法、CSV、貼り付けた表データはブラウザー内で処理され、このアプリから外部サーバーへ送信されません。'
+        dataModeTitle:'印刷内容',dataModeLabel:'モード',modeRepeat:'同じラベルを繰り返す',modeMerge:'データを差し込む',repeatCount:'印刷枚数',dataSourceTitle:'差し込みデータ',dataDropTitle:'CSV / TSVをドロップ',dataDropBody:'またはファイルを選択',encoding:'文字コード',encodingAuto:'自動判定',pasteDataLabel:'表を貼り付け',pasteDataPlaceholder:'name\tprice\nMug\t1980',usePastedData:'貼り付けた表を使う',dataEmpty:'まだデータを読み込んでいません。',dataLoaded:'{name} · {rows} 行 / {cols} 列',pastedData:'貼り付けデータ',previousRow:'前の行',nextRow:'次の行',rowNumber:'行番号',showMergeCanvas:'ラベルを確認',printMethod:'印刷方法',loadTable:'表を読み込む',replaceTable:'表を差し替える',previewRecord:'表示する行',addDataField:'ラベルに追加する列',contentSource:'内容',sourceFixed:'固定文字',sourceField:'データ項目',dataField:'データ項目',noDataFields:'データ項目なし',dataLoadedToast:'{rows} 行のデータを読み込みました',dataParseEmpty:'列またはデータ行を確認してください',dataParseFailed:'データを解析できませんでした',dataReadFailed:'ファイルを読み込めませんでした',pasteDataEmpty:'貼り付ける表データを入力してください',loadDataFirst:'先にCSVまたは表データを読み込んでください',
+        helpStep2:'「ラベル」で固定文字を配置するか、CSV / TSV / 表データを読み込んで追加する列を選びます。「ラベルを確認」で、行を切り替えて印刷内容を確認できます。',helpStep3:'行を切り替えて差し込み結果を確認し、ドラッグ・四隅リサイズ・数値入力で位置とサイズを調整します。',helpPrivacyBody:'入力した寸法、CSV、貼り付けた表データはブラウザー内で処理され、このアプリから外部サーバーへ送信されません。'
       });
       Object.assign(translations.en,{
         brandMeta:'Match sheet dimensions and merge CSV data into labels',
@@ -1540,7 +1538,7 @@ SOFTWARE.</pre>
         labelEditorTitle:'Label editor',addText:'Add text',shortcutUndo:'Undo',shortcutDelete:'Delete',shortcutMove:'Nudge',
         labelCanvasAria:'Label editing canvas',zoomLabel:'Zoom',panMode:'Pan canvas',safeArea:'Safe area',editorEmptyTitle:'No content yet',editorEmptyBody:'Use “Add text” to place the first element.',
         inspectorTitle:'Element settings',inspectorEmpty:'Select an element on the canvas.',textContent:'Text',textStyle:'Text style',fontFamily:'Font',fontSize:'Font size',fontSans:'Sans serif',fontSerif:'Serif',fontMono:'Monospace',fontSystem:'System',hAlign:'Horizontal',vAlign:'Vertical',alignLeft:'Left',alignCenter:'Center',alignRight:'Right',alignTop:'Top',alignMiddle:'Middle',alignBottom:'Bottom',bold:'Bold',wrap:'Wrap',positionSize:'Position & size',width:'Width',height:'Height',elementActions:'Element actions',duplicate:'Duplicate',bringFront:'Bring front',sendBack:'Send back',deleteElement:'Delete',redo:'Redo',defaultText:'Text',
-        dataModeTitle:'Print content',dataModeLabel:'Mode',modeRepeat:'Repeat the same label',modeMerge:'Merge data rows',repeatCount:'Number of labels',dataSourceTitle:'Merge data',dataDropTitle:'Drop CSV / TSV',dataDropBody:'or choose a file',encoding:'Encoding',encodingAuto:'Auto detect',pasteDataLabel:'Paste table data',pasteDataPlaceholder:'name\tprice\nMug\t1980',usePastedData:'Use pasted table',dataEmpty:'No data loaded yet.',dataLoaded:'{name} · {rows} rows / {cols} columns',pastedData:'Pasted data',previousRow:'Previous row',nextRow:'Next row',rowNumber:'Row number',addDataField:'Add data field',contentSource:'Content',sourceFixed:'Fixed text',sourceField:'Data field',dataField:'Data field',noDataFields:'No data fields',dataLoadedToast:'Loaded {rows} data rows',dataParseEmpty:'Check the columns or data rows',dataParseFailed:'Could not parse the data',dataReadFailed:'Could not read the file',pasteDataEmpty:'Paste table data first',loadDataFirst:'Load a CSV or pasted table first',
+        dataModeTitle:'Print content',dataModeLabel:'Mode',modeRepeat:'Repeat the same label',modeMerge:'Merge data rows',repeatCount:'Number of labels',dataSourceTitle:'Merge data',dataDropTitle:'Drop CSV / TSV',dataDropBody:'or choose a file',encoding:'Encoding',encodingAuto:'Auto detect',pasteDataLabel:'Paste table data',pasteDataPlaceholder:'name\tprice\nMug\t1980',usePastedData:'Use pasted table',dataEmpty:'No data loaded yet.',dataLoaded:'{name} · {rows} rows / {cols} columns',pastedData:'Pasted data',previousRow:'Previous row',nextRow:'Next row',rowNumber:'Row number',showMergeCanvas:'View label',printMethod:'Print method',loadTable:'Import a table',replaceTable:'Replace table',previewRecord:'Preview row',addDataField:'Add a column to the label',contentSource:'Content',sourceFixed:'Fixed text',sourceField:'Data field',dataField:'Data field',noDataFields:'No data fields',dataLoadedToast:'Loaded {rows} data rows',dataParseEmpty:'Check the columns or data rows',dataParseFailed:'Could not parse the data',dataReadFailed:'Could not read the file',pasteDataEmpty:'Paste table data first',loadDataFirst:'Load a CSV or pasted table first',
         helpStep2:'In Label, place fixed text or load CSV / TSV / pasted table data and add columns as data fields.',helpStep3:'Switch preview rows to check merged values, then adjust elements by drag, corner resize, or geometry values.',helpPrivacyBody:'Entered dimensions, CSV files, and pasted table data are processed in this browser and are not sent to an external server by this app.'
       });
       Object.assign(translations.ja,{
@@ -1570,9 +1568,9 @@ SOFTWARE.</pre>
         projectTitle:'Project file',projectDropHint:'Drop a .labelsheet.json file here to resume work',projectDropAria:'Open or save a project file',openProject:'Open project file',saveProject:'Save project file',projectSaved:'Project file saved',projectLoaded:'Project file loaded',projectReplaceTitle:'Open project file',projectReplaceMessage:'Replace the current work with the selected project file? Unsaved changes will be lost.',projectReplaceConfirm:'Replace and open',projectInvalidJson:'Could not open the project file. Its JSON may be damaged.',projectUnsupportedSchema:'This project file cannot be opened by this version.',projectInvalidStructure:'The project file is incomplete or damaged.',projectReadFailed:'Could not read the project file',helpStep6:'Expand “Project file” above to save or reopen your paper, labels, data, used positions, and output settings.',helpPrivacyBody:'Dimensions, CSV data, images, code values, project files, and PDF generation are all processed in this browser and are not sent to an external server by this app.'
       });
       Object.assign(translations.ja,{
-        brandMeta:'ラベルを直感的に編集し、差し込みデータから印刷PDFまで作成',dataGuideTitle:'CSVや表データを差し込む',dataGuideBody:'列を読み込むと、名前・価格・住所などをデータ項目としてラベルへ追加できます。',dataGuideAction:'差し込みデータを設定',dataGuideEmpty:'データ未設定',dataGuideLoaded:'{rows} 行 / {cols} 列 読み込み済み',mergeDataShort:'差し込み',shortcutDeselect:'選択解除',fontMeiryo:'メイリオ',fontYuGothic:'游ゴシック',fontYuMincho:'游明朝',fontHiraginoKaku:'ヒラギノ角ゴ',fontHiraginoMincho:'ヒラギノ明朝',fontMaru:'丸ゴシック',editText:'編集',undoDelete:'元に戻す',elementDeleted:'要素を削除しました',helpStep2:'「ラベル」で文字・画像・コードを追加します。CSVや表データを使う場合は「差し込み」からデータを読み込み、列をデータ項目として追加します。',helpStep3:'要素は枠をドラッグして移動、四隅でサイズ変更できます。テキストはダブルクリックすると文字欄へ移動して全文を選択します。選択中はキャンバス上部の複製・前面・背面・削除を使え、Delete / Backspaceでも削除できます。スマホでは選択時に表示される編集ボタンから文字欄へ移動できます。移動時は中央・端へスナップし、削除後はトーストから元に戻せます。',});
+        brandMeta:'ラベルを直感的に編集し、差し込みデータから印刷PDFまで作成',dataGuideTitle:'CSVや表データを差し込む',dataGuideBody:'列を読み込むと、名前・価格・住所などをデータ項目としてラベルへ追加できます。',dataGuideAction:'差し込みデータを設定',dataGuideEmpty:'データ未設定',dataGuideLoaded:'{rows} 行 / {cols} 列 読み込み済み',mergeDataShort:'差し込み',shortcutDeselect:'選択解除',fontMeiryo:'メイリオ',fontYuGothic:'游ゴシック',fontYuMincho:'游明朝',fontHiraginoKaku:'ヒラギノ角ゴ',fontHiraginoMincho:'ヒラギノ明朝',fontMaru:'丸ゴシック',editText:'編集',undoDelete:'元に戻す',elementDeleted:'要素を削除しました',helpStep2:'「ラベル」で文字・画像・コードを追加します。CSVや表データを使う場合は「差し込み」からデータを読み込み、追加する列を選びます。「ラベルを確認」で、行を切り替えて印刷内容を確認できます。',helpStep3:'要素は枠をドラッグして移動、四隅でサイズ変更できます。テキストはダブルクリックすると文字欄へ移動して全文を選択します。選択中はキャンバス上部の複製・前面・背面・削除を使え、Delete / Backspaceでも削除できます。スマホでは選択時に表示される編集ボタンから文字欄へ移動できます。移動時は中央・端へスナップし、削除後はトーストから元に戻せます。',});
       Object.assign(translations.en,{
-        brandMeta:'Edit labels directly and continue from merge data to print-ready PDF',dataGuideTitle:'Merge CSV or table data',dataGuideBody:'Load columns such as name, price, or address and add them to the label as data fields.',dataGuideAction:'Set up merge data',dataGuideEmpty:'No merge data',dataGuideLoaded:'{rows} rows / {cols} columns loaded',mergeDataShort:'Merge data',shortcutDeselect:'Deselect',fontMeiryo:'Meiryo',fontYuGothic:'Yu Gothic',fontYuMincho:'Yu Mincho',fontHiraginoKaku:'Hiragino Kaku Gothic',fontHiraginoMincho:'Hiragino Mincho',fontMaru:'Rounded Gothic',editText:'Edit',undoDelete:'Undo',elementDeleted:'Element deleted',helpStep2:'In Label, add text, images, or codes. For CSV or pasted table data, use “Merge data”, load the data, then add columns as data fields.',helpStep3:'Drag an element frame to move it and use the corner handles to resize. Double-click text to jump to its text field and select the full value. While selected, use the duplicate, layer, and delete actions above the canvas; Delete / Backspace also removes the selection. On mobile, use the Edit button that appears for selected text. While moving, elements snap to the label center and edges, and deletions can be undone from the toast.',});
+        brandMeta:'Edit labels directly and continue from merge data to print-ready PDF',dataGuideTitle:'Merge CSV or table data',dataGuideBody:'Load columns such as name, price, or address and add them to the label as data fields.',dataGuideAction:'Set up merge data',dataGuideEmpty:'No merge data',dataGuideLoaded:'{rows} rows / {cols} columns loaded',mergeDataShort:'Merge data',shortcutDeselect:'Deselect',fontMeiryo:'Meiryo',fontYuGothic:'Yu Gothic',fontYuMincho:'Yu Mincho',fontHiraginoKaku:'Hiragino Kaku Gothic',fontHiraginoMincho:'Hiragino Mincho',fontMaru:'Rounded Gothic',editText:'Edit',undoDelete:'Undo',elementDeleted:'Element deleted',helpStep2:'In Label, add text, images, or codes. For CSV or pasted table data, use “Merge data”, load the data, then choose the columns to place. Use “View label” to preview each row.',helpStep3:'Drag an element frame to move it and use the corner handles to resize. Double-click text to jump to its text field and select the full value. While selected, use the duplicate, layer, and delete actions above the canvas; Delete / Backspace also removes the selection. On mobile, use the Edit button that appears for selected text. While moving, elements snap to the label center and edges, and deletions can be undone from the toast.',});
       Object.assign(translations.ja,{snapToggleLabel:'スナップ',touchMenuLabel:'要素メニュー',shortcutMoveLarge:'1 mm移動',shortcutSnapBypass:'スナップ無効',});
       Object.assign(translations.en,{snapToggleLabel:'Snap',touchMenuLabel:'Element menu',shortcutMoveLarge:'Move 1 mm',shortcutSnapBypass:'Disable snap',});
       Object.assign(translations.ja,{pdfPendingLayout:'「用紙」の入力を有効な値に修正してからPDFを作成してください。プレビューは最後に確定した用紙設定です。',helpReliability:'用紙寸法は入力途中には確定せず、有効な値で入力を終えた時に反映します。空欄や数値として扱えない寸法は、プレビューの寸法表示で「—」になります。内容・枚数・使用済み位置・印刷補正を変更した後はPDFを作り直してください。保存時のファイル名は直前まで編集できます。'});
@@ -1805,9 +1803,21 @@ SOFTWARE.</pre>
       function renderDataPanel(){
         refreshPdfValidity();
         $('#dataModeSelect').value=dataState.mode;$('#repeatCount').value=String(dataState.repeatCount);$('#repeatCountField').hidden=dataState.mode!=='repeat';$('#dataSection').hidden=dataState.mode!=='merge';$('#encodingSelect').value=dataState.encoding;$('#delimiterSelect').value=dataState.delimiterMode||'auto';
-        const hasData=dataState.headers.length>0;const status=$('#dataStatus');status.classList.toggle('has-data',hasData);status.textContent=hasData?t('dataLoaded',{rows:dataState.rows.length,cols:dataState.headers.length,name:dataState.fileName||t('pastedData')}):t('dataEmpty');const guideStatus=$('#dataGuideStatus');guideStatus.classList.toggle('has-data',hasData);guideStatus.textContent=hasData?t('dataGuideLoaded',{rows:dataState.rows.length,cols:dataState.headers.length}):t('dataGuideEmpty');
-        $('#dataPreview').hidden=!hasData;$('#dataRowNav').hidden=!hasData;$('#dataFieldArea').hidden=!hasData;
-        if(hasData){const head=$('#dataPreviewHead'),body=$('#dataPreviewBody');head.replaceChildren();body.replaceChildren();const trh=document.createElement('tr');for(const header of dataState.headers){const th=document.createElement('th');th.textContent=header;trh.append(th);}head.append(trh);const start=Math.max(0,dataState.rowIndex-1),end=Math.min(dataState.rows.length,start+3);for(let i=start;i<end;i+=1){const tr=document.createElement('tr');if(i===dataState.rowIndex)tr.setAttribute('aria-current','true');for(const header of dataState.headers){const td=document.createElement('td');td.textContent=dataState.rows[i]?.[header]??'';tr.append(td);}body.append(tr);}$('#dataRowIndex').value=String(dataState.rows.length?dataState.rowIndex+1:1);$('#dataRowIndex').max=String(Math.max(1,dataState.rows.length));$('#dataRowPrev').disabled=dataState.rowIndex<=0;$('#dataRowNext').disabled=dataState.rowIndex>=dataState.rows.length-1;const list=$('#dataFieldList');list.replaceChildren();for(const header of dataState.headers){const button=document.createElement('button');button.type='button';button.className='data-field-button';button.textContent=`+ ${header}`;button.title=header;button.addEventListener('click',()=>addDataFieldElement(header));list.append(button);}}
+        const hasData=dataState.headers.length>0;const status=$('#dataStatus');status.classList.toggle('has-data',hasData);status.textContent=hasData?t('dataLoaded',{rows:dataState.rows.length,cols:dataState.headers.length,name:dataState.fileName||t('pastedData')}):t('dataEmpty');status.hidden=!hasData;
+        $('#mergeImportTitle').textContent=t(hasData?'replaceTable':'loadTable');
+        if(!hasData) $('#mergeImport').open=true;
+        $('#mergeRowTotal').textContent='/ '+dataState.rows.length;
+        $('#dataPreview').hidden=!hasData;$('#dataRowNav').hidden=!dataState.rows.length||dataState.mode!=='merge';$('#dataFieldArea').hidden=!hasData;
+        if(hasData){const head=$('#dataPreviewHead'),body=$('#dataPreviewBody');head.replaceChildren();body.replaceChildren();const trh=document.createElement('tr');for(const header of dataState.headers){const th=document.createElement('th');th.textContent=header;trh.append(th);}head.append(trh);const start=Math.max(0,dataState.rowIndex-1),end=Math.min(dataState.rows.length,start+3);for(let i=start;i<end;i+=1){const tr=document.createElement('tr');if(i===dataState.rowIndex)tr.setAttribute('aria-current','true');for(const header of dataState.headers){const td=document.createElement('td');td.textContent=dataState.rows[i]?.[header]??'';tr.append(td);}body.append(tr);}$('#dataRowIndex').value=String(dataState.rows.length?dataState.rowIndex+1:1);$('#dataRowIndex').max=String(Math.max(1,dataState.rows.length));$('#dataRowPrev').disabled=dataState.rowIndex<=0;$('#dataRowNext').disabled=dataState.rowIndex>=dataState.rows.length-1;const list=$('#dataFieldList');list.replaceChildren();for(const header of dataState.headers){const button=document.createElement('button');button.type='button';button.className='data-field-button';const name=document.createElement('span'),sample=document.createElement('span');
+          name.textContent='+ '+header;
+          sample.className='data-field-sample';
+          sample.textContent=currentDataRow()[header]||'—';
+          button.append(name,sample);
+          button.title=header+' · '+sample.textContent;button.addEventListener('click',()=>{
+            const index=dataState.headers.indexOf(header);
+            addDataFieldElement(header);
+            $('#dataFieldList').children[index]?.focus({preventScroll:true});
+          });list.append(button);}}
         renderDataFieldSelect(selectedElement()?.fieldName||'');
         renderQuantityControls();
       }
@@ -1942,7 +1952,7 @@ SOFTWARE.</pre>
       function saveGeneratedPdf(){if(!refreshPdfValidity()||!outputState.generatedBlob)return;const base=PdfOutputCore.sanitizePdfFilename($('#outputFilename').value);outputState.generatedFilename=outputState.generatedMetadata.kind==='calibration'?base.replace(/\.pdf$/i,'-calibration.pdf'):base;$('#outputFilename').value=base;const url=URL.createObjectURL(outputState.generatedBlob),a=document.createElement('a');a.href=url;a.download=outputState.generatedFilename;a.style.display='none';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 
 
-      function applyParsedData(parsed,{name=''}={}){dataState.headers=parsed.headers;dataState.rows=parsed.rows;dataState.quantities=[];dataState.rowIndex=0;dataState.fileName=name;dataState.mode='merge';sheetState.pageIndex=0;outputState.pageIndex=0;renderLabelEditor();if(parsed.headers.length)AppToast.show({message:t('dataLoadedToast',{rows:parsed.rows.length})});else AppToast.show({message:t('dataParseEmpty')});}
+      function applyParsedData(parsed,{name=''}={}){dataState.headers=parsed.headers;dataState.rows=parsed.rows;dataState.quantities=[];dataState.rowIndex=0;dataState.fileName=name;dataState.mode='merge';sheetState.pageIndex=0;outputState.pageIndex=0;renderLabelEditor();$('#mergeImport').open=!parsed.headers.length;if(parsed.headers.length)AppToast.show({message:t('dataLoadedToast',{rows:parsed.rows.length})});else AppToast.show({message:t('dataParseEmpty')});}
       function parseTextData(text,{name='',fileBytes=null,encoding='auto',detectedEncoding='utf-8'}={}){
         importState.dataRequest+=1;
         try{const parsed=DataMergeCore.parseDelimited(text,dataState.delimiterMode||'auto');if(!parsed.headers.length){AppToast.show({message:t('dataParseEmpty')});return false;}dataState.fileBytes=fileBytes;dataState.encoding=encoding;dataState.detectedEncoding=detectedEncoding;applyParsedData(parsed,{name});return true;}catch(error){console.error(error);const key=error.message==='DATA_INVALID_QUOTE'?'dataInvalidQuote':error.message==='DATA_COLUMN_COUNT'?'dataColumnCount':'dataParseFailed';AppToast.show({message:t(key,{line:error.line||1}),duration:6500});return false;}
@@ -1953,7 +1963,16 @@ SOFTWARE.</pre>
       }
       function reparseDataFile(){if(!dataState.fileBytes)return;const encoding=dataState.encoding==='auto'?DataMergeCore.detectEncoding(dataState.fileBytes):dataState.encoding;return parseTextData(DataMergeCore.decodeBytes(dataState.fileBytes,encoding),{name:dataState.fileName,fileBytes:dataState.fileBytes,encoding:dataState.encoding,detectedEncoding:encoding});}
       function setDataRow(index){dataState.rowIndex=DataMergeCore.clampRowIndex(index,dataState.rows.length);renderLabelEditor();}
-      function addDataFieldElement(fieldName){if(!fieldName)return;cancelEditorInteraction();const bounds=editorBounds(),element=DataMergeCore.createFieldElement({id:newEditorId('text'),fieldName,labelWidth:bounds.width,labelHeight:bounds.height});editorState.elements.push(element);editorState.selectedId=element.id;pushEditorHistory();renderLabelEditor();}
+      function addDataFieldElement(fieldName){if(!fieldName)return;cancelEditorInteraction();const bounds=editorBounds(),element=DataMergeCore.createFieldElement({id:newEditorId('text'),fieldName,labelWidth:bounds.width,labelHeight:bounds.height});
+        const occupied=editorState.elements.filter(item=>item.x<element.x+element.width && item.x+item.width>element.x).sort((a,b)=>a.y-b.y);
+        let top=0;
+        for(const item of occupied){
+          if(top+element.height<=item.y) break;
+          top=Math.max(top,item.y+item.height+0.5);
+        }
+        if(top+element.height<=bounds.height) element.y=top;
+        editorState.elements.push(element);editorState.selectedId=element.id;pushEditorHistory();renderLabelEditor();
+      }
 
       function newEditorId(prefix='el'){return `${prefix}-${Date.now().toString(36)}-${editorIdCounter++}`;}
       function addTextElement(){cancelEditorInteraction();const bounds=editorBounds(),element={...LabelEditorCore.createTextElement({id:newEditorId('text'),labelWidth:bounds.width,labelHeight:bounds.height,text:t('defaultText')}),sourceType:'fixed',fieldName:''};editorState.elements.push(element);editorState.selectedId=element.id;pushEditorHistory();renderLabelEditor();}
@@ -1992,7 +2011,7 @@ SOFTWARE.</pre>
       function openTouchContextMenu(id,clientX,clientY,pointerId=null){const element=editorState.elements.find(item=>item.id===id);if(!element)return;editorState.selectedId=id;editorState.interaction=null;editorState.snapGuides=[];renderLabelEditor();const menu=$('#touchContextMenu');if(!menu)return;$('#touchContextEdit').hidden=element.type!=='text';menu.hidden=false;menu.classList.add('is-opening');if(pointerId!==null)menu.dataset.releasePointerId=String(pointerId);menu.style.left='12px';menu.style.top='12px';requestAnimationFrame(()=>{const rect=menu.getBoundingClientRect(),bottomReserve=window.matchMedia('(max-width: 600px)').matches?158:16,gap=14,left=Math.max(12,Math.min(clientX-rect.width/2,window.innerWidth-rect.width-12)),spaceAbove=clientY-gap-12,spaceBelow=window.innerHeight-bottomReserve-clientY-gap;let top;if(spaceAbove>=rect.height)top=clientY-gap-rect.height;else if(spaceBelow>=rect.height)top=clientY+gap;else top=Math.max(12,Math.min(clientY-rect.height/2,window.innerHeight-rect.height-bottomReserve));menu.style.left=`${left}px`;menu.style.top=`${top}px`;});}
       function cancelLongPress(pointerId=null){const longPress=editorState.longPress;if(!longPress)return;if(pointerId!==null&&longPress.pointerId!==pointerId)return;clearTimeout(longPress.timer);editorState.longPress=null;}
       function scheduleLongPress(event,id){cancelLongPress();if(event.pointerType!=='touch'||!id)return;const longPress={pointerId:event.pointerId,id,startX:event.clientX,startY:event.clientY,clientX:event.clientX,clientY:event.clientY,moved:false,timer:0};longPress.timer=setTimeout(()=>{if(editorState.longPress!==longPress||longPress.moved)return;editorState.longPress=null;openTouchContextMenu(id,longPress.clientX,longPress.clientY,longPress.pointerId);},LONG_PRESS_MS);editorState.longPress=longPress;}
-      function focusDataSection(){dataState.mode='merge';sheetState.pageIndex=0;renderDataPanel();const section=$('#dataSection');section.hidden=false;requestAnimationFrame(()=>{section.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});section.classList.remove('is-target');void section.offsetWidth;section.classList.add('is-target');setTimeout(()=>section.classList.remove('is-target'),1200);});}
+      function focusDataSection(){dataState.mode='merge';sheetState.pageIndex=0;outputState.pageIndex=0;renderLabelEditor();renderSheetPage();const section=$('#dataSection');section.hidden=false;requestAnimationFrame(()=>{section.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});section.classList.remove('is-target');void section.offsetWidth;section.classList.add('is-target');setTimeout(()=>section.classList.remove('is-target'),1200);});}
       function handleEditorKeydown(event){const target=event.target;if(state.activePage!=='labelPage'||document.querySelector('dialog[open]')||!(target instanceof Element)||!target.closest('#labelEditorSvg'))return;if(target instanceof HTMLInputElement||target instanceof HTMLTextAreaElement||target instanceof HTMLSelectElement||target?.isContentEditable)return;const mod=event.ctrlKey||event.metaKey;if(mod&&event.key.toLowerCase()==='z'){event.preventDefault();event.shiftKey?redoEditor():undoEditor();return;}if(event.key==='Delete'||event.key==='Backspace'){if(editorState.selectedId){event.preventDefault();deleteSelectedElement();focusLabelCanvas();}return;}if(event.key==='Escape'){cancelEditorInteraction();editorState.selectedId=null;renderLabelEditor();focusLabelCanvas();return;}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)&&editorState.selectedId){event.preventDefault();const amount=event.shiftKey?1:.2,n={ArrowLeft:[-amount,0],ArrowRight:[amount,0],ArrowUp:[0,-amount],ArrowDown:[0,amount]}[event.key];nudgeSelected(n[0],n[1]);}}
 
       for(const id of ['serialStart','serialStep','serialCount','serialDigits','serialPrefix','serialSuffix'])$('#'+id).addEventListener('input',renderSerialPreview);
@@ -2002,7 +2021,8 @@ SOFTWARE.</pre>
       $('#applyQuantityColumn').addEventListener('click',()=>{const field=$('#quantityColumn').value;if(dataState.headers.includes(field))setQuantities(dataState.rows.map(row=>row[field]));});
       $('#resetQuantities').addEventListener('click',()=>setQuantities(dataState.rows.map(()=>1)));
       $('#dataModeSelect').addEventListener('change',event=>{dataState.mode=event.target.value==='merge'?'merge':'repeat';sheetState.pageIndex=0;outputState.pageIndex=0;renderLabelEditor();renderSheetPage();});
-      $('#openDataSectionButton').addEventListener('click',focusDataSection);$$('[data-open-data-section]').forEach(button=>button.addEventListener('click',focusDataSection));
+      $('#showMergeCanvas').addEventListener('click',()=>{focusLabelCanvas();$('#labelEditorSvg').scrollIntoView({block:'center'});});
+      $('#openDataSectionButton').addEventListener('click',focusDataSection);
       $('#repeatCount').addEventListener('change',event=>{dataState.repeatCount=Math.max(1,Math.min(10000,Math.trunc(Number(event.target.value)||1)));sheetState.pageIndex=0;renderDataPanel();renderSheetPage();});
       $('#dataFileInput').addEventListener('change',event=>{loadDataFile(event.target.files?.[0]);event.target.value='';});
       $('#encodingSelect').addEventListener('change',event=>{const previous=dataState.encoding;dataState.encoding=event.target.value;if(reparseDataFile()===false)dataState.encoding=previous;renderDataPanel();});

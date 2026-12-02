@@ -4,6 +4,8 @@
 
 ## 1.3.1 - 2026-12-02
 
+- Streamline table import and column placement, show sample values on field buttons, and preview records directly beside the label.
+
 - Move the header version to the desktop footer alongside the MIT license and GitHub link. Add the version, UTC build time and full MIT license to Help in both languages.
 
 ## 1.3.0 - 2026-11-25

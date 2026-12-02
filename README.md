@@ -68,7 +68,7 @@ Python, Node.js, and a local web server are not required for the standard Window
 1. In **Paper**, choose a generic preset or set A4 / Letter / Custom dimensions. Enter label width and height, rows and columns, margins, and gaps.
 2. Check the live sheet preview and the calculated right / bottom margins.
 3. In **Label**, add text, images, QR codes, Code 128, or Code 39. Drag an element frame to move it and use the corner handles to resize it.
-4. For variable labels, open **Merge data**, load a CSV / TSV file or paste a table, then add loaded columns as data fields.
+4. For variable labels, open **Merge data**, load a CSV / TSV file or paste a table, then select the columns to place. Choose **View label** to preview each row.
 5. Switch preview rows to confirm how merged text and code values change.
 6. In **Sheet**, tap positions that have already been used on the first physical sheet. Labels are assigned only to remaining positions in order.
 7. Review additional pages. Page 2 and later are composed as fresh sheets.

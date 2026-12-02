@@ -121,6 +121,7 @@ async function batchLabelSmoke(browser,results){
   assert.match(await page.locator('#outputResultMeta').textContent(),/5 ラベル/);
   const download=page.waitForEvent('download');await page.locator('#saveGeneratedPdf').click();assert.ok((await download).suggestedFilename().endsWith('.pdf'));
   await nav.locator('[data-page="labelPage"]').click();
+  await page.locator('#mergeImport > summary').click();
   await page.locator('#pasteDataInput').fill('name,qty\nAlpha,2\nBeta,0\nGamma,3');await page.locator('#pasteDataButton').click();
   await page.locator('#quantityColumn').selectOption('qty');await page.locator('#applyQuantityColumn').click();
   assert.match(await page.locator('#quantityTotal').textContent(),/5/);
