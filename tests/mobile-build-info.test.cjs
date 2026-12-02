@@ -1,16 +1,16 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../src/index.template.html'),'utf8');
-const originalBuild="<details class=\"build-details\">\n      <summary data-i18n=\"buildInfo\">ビルド情報</summary>\n      <div class=\"build-grid\">\n        <div class=\"build-item\"><span data-i18n=\"appVersion\">アプリバージョン</span><strong id=\"buildVersion\">—</strong></div>\n        <div class=\"build-item\"><span data-i18n=\"builtAt\">ビルド日時</span><strong id=\"builtAt\">—</strong></div>\n        <div class=\"build-item\"><span data-i18n=\"dependencies\">内包依存</span><strong id=\"dependencyCount\">0</strong></div>\n      </div>\n    </details>";
-test('existing build block is unique and the last Help scroll-body item',()=>{
- const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
- assert.doesNotMatch(main,/id="buildVersion"/);
- const help=html.match(/<dialog id="helpDialog"[^>]*>([\s\S]*?)<\/dialog>/)[1];
- const start=help.search(/<div class="dialog-body"[^>]*>/);let depth=0,end=-1;
- for(const m of help.slice(start).matchAll(/<div\b[^>]*>|<\/div>/g)){depth+=m[0].startsWith('</')?-1:1;if(depth===0){end=start+m.index;break;}}
- assert.ok(end>start);const body=help.slice(start,end);
- assert.ok(body.includes(originalBuild),'Keep the exact existing metadata block and IDs');
- assert.match(body.slice(body.indexOf(originalBuild)+originalBuild.length),/^\s*(?:<!--[^]*?-->\s*)?$/);
- for(const id of ["buildVersion", "builtAt", "dependencyCount"])assert.equal((html.match(new RegExp(`id="${id}"`,'g'))||[]).length,1);
+test('About this app ends Help with the full repository license', () => {
+  const help = html.match(/<dialog id="helpDialog"[^>]*>([\s\S]*?)<\/dialog>/)[1];
+  const about = help.slice(help.indexOf('<details class="build-details">'));
+  assert.match(about, /data-i18n="buildInfo">アプリ情報</);
+  assert.match(about, /<\/pre>\s*<\/details>\s*<\/details>\s*<!-- APP:HELP:END -->\s*<\/div>\s*$/);
+  const license = fs.readFileSync(path.join(__dirname, '../LICENSE'), 'utf8').replace(/\r\n/g, '\n').trim();
+  assert.equal(about.match(/id="appLicenseText">([\s\S]*?)<\/pre>/)[1].replace(/\r\n/g, '\n'), license);
+  for (const id of ['buildVersion', 'builtAt', 'appLicenseText']) {
+    assert.equal(html.split('id="' + id + '"').length - 1, 1);
+    assert.ok(about.includes('id="' + id + '"'));
+  }
 });
 test('only the informational footer is hidden at the existing phone breakpoint',()=>{
  const css=html.match(/<style>([\s\S]*?)<\/style>/)[1];

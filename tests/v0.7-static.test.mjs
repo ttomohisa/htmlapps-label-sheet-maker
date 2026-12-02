@@ -25,7 +25,7 @@ for (const token of [
   "AppConfirm.ask({title:t('projectReplaceTitle')"
 ]) assert.ok(html.includes(token), `missing v0.7 project token: ${token}`);
 
-assert.match(html, /version-badge" id="versionBadge">v\d+\.\d+\.\d+</);
+assert.doesNotMatch(html.match(/<header\b[^>]*>[\s\S]*?<\/header>/)[0], /versionBadge|v\d+\.\d+\.\d+/);
 
 const loadProjectBlock = html.match(/async function loadProjectFile\(file\)\{([\s\S]*?)\}\n      function setPage/);
 assert.ok(loadProjectBlock, 'loadProjectFile implementation must exist');

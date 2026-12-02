@@ -68,7 +68,7 @@ Python, Node.js, and a local web server are not required for the standard Window
 1. In **Paper**, choose a generic preset or set A4 / Letter / Custom dimensions. Enter label width and height, rows and columns, margins, and gaps.
 2. Check the live sheet preview and the calculated right / bottom margins.
 3. In **Label**, add text, images, QR codes, Code 128, or Code 39. Drag an element frame to move it and use the corner handles to resize it.
-4. For variable labels, open **Merge data**, load a CSV / TSV file or paste a table, then add loaded columns as data fields.
+4. For variable labels, open **Merge data**, load a CSV / TSV file or paste a table, then select the columns to place. Choose **View label** to go to the label preview.
 5. Switch preview rows to confirm how merged text and code values change.
 6. In **Sheet**, tap positions that have already been used on the first physical sheet. Labels are assigned only to remaining positions in order.
 7. Review additional pages. Page 2 and later are composed as fresh sheets.
@@ -96,7 +96,7 @@ Built-in presets include generic dimensions and independent layouts based on pub
 
 - Expand **Elements** to select overlapping objects. Use Fit to view to reset the canvas zoom.
 - Select an image and choose **Replace image** to keep its position, frame size, fit and stacking order.
-- Delimiter and encoding options are under **Import settings**. Malformed quotes or inconsistent column counts reject the import without replacing previous data.
+- Delimiter and encoding options are under **Import settings**. Include a header and at least one data row. An invalid or header-only table leaves the current data and quantities in place. If changing the import settings produces the same table, the preview row and quantities stay in place. If it changes the table, quantities return to one copy per row.
 - In Sheet, use **Drag to select** to mark or clear multiple positions according to the first slot touched. Undo is available immediately afterward. A fully used first sheet is omitted from the print PDF.
 - **Check before printing** reports empty or overflowing text, missing merge columns, code errors, estimated image resolution and label frames extending beyond the paper. Results are estimates, not a guarantee of print or scan quality.
 - The initial introduction disappears after choosing a workflow step.
@@ -226,6 +226,8 @@ QR Code is a registered trademark of DENSO WAVE INCORPORATED.
 Bug reports and feature proposals are welcome through GitHub Issues. See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidance.
 
 ## License
+
+Open **Usage & notes → About this app** to find the version, build time (UTC) and full MIT license.
 
 Copyright © 2026 ttomohisa
 

@@ -45,7 +45,7 @@ test('workflow navigation hides the introduction permanently and narrow layouts 
   assert.match(css, /@media \(max-width: 820px\)\s*\{\s*\.local-badge\s*\{\s*display:\s*none;/);
   assert.match(html, /<section class="app-page is-active" id="paperPage"/);
   assert.doesNotMatch(html, /id="heroTitle"|data-i18n="introTitle"/);
-  assert.match(html, /<p data-i18n="lead">[^<]+<\/p>/);
+  assert.doesNotMatch(html, /data-i18n="lead"/);
   assert.match(html, /state\.activePage=pageId;\$\$\('\.app-page'\)\.forEach\(page=>page\.classList\.toggle\('is-active',page\.id===pageId\)\)/);
 });
 

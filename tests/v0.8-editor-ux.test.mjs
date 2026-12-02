@@ -49,7 +49,7 @@ assert.match(source, /fontYuMincho/);
 // Data merge needs a visible entry point from the editor/canvas flow.
 assert.match(source, /id="openDataSectionButton"/);
 assert.match(source, /id="dataSection"/);
-assert.match(source, /data-i18n="dataGuideTitle"/);
+assert.match(source, /id="mergeImport"/);
 assert.match(source, /function focusDataSection\(/);
 
 console.log('v0.8 editor UX tests passed');
