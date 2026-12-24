@@ -107,6 +107,8 @@
     .field { display:grid; gap:6px; min-width:0; }
     .field label,.field-label { color:var(--muted); font-size:11px; font-weight:750; }
     .field input,.field select,.select-control { width:100%; min-width:0; min-height:42px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+    /* Long preset names can extend the page beyond the select in WebKit. */
+    #presetSelect { contain: paint; }
     .field input:hover,.field select:hover { border-color:var(--line-strong); }
     .field input:disabled { color:var(--muted); background:var(--surface-muted); }
     .field-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
@@ -531,6 +533,71 @@
     @media (prefers-reduced-motion: reduce) {
       *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; }
     }
+
+    /* Browser Kitty header controls. Keep the touch targets on both layouts. */
+    [data-bk-actions] {
+      --bk-control-color: #666963;
+      --bk-control-hover: #20211f;
+      justify-content: flex-end;
+      align-items: center;
+      column-gap: 16px;
+    }
+    [data-bk-actions] > button[data-bk-action] {
+      box-sizing: border-box;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      box-shadow: none;
+      color: var(--bk-control-color);
+      font: 750 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: normal;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    [data-bk-actions] > [data-bk-action="help"] svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
+    [data-bk-actions] > button[data-bk-action]:hover {
+      color: var(--bk-control-hover);
+      background: transparent;
+      box-shadow: none;
+    }
+    [data-bk-actions] > button[data-bk-action]:active { transform: none; opacity: .65; }
+    [data-bk-actions] > button[data-bk-action]:focus:not(:focus-visible) { outline: none; }
+    [data-bk-actions] > button[data-bk-action]:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -3px;
+    }
+    @media (max-width: 680px), (pointer: coarse) {
+      [data-bk-actions] { column-gap: 8px; }
+    }
+    @media (max-width: 440px) {
+      header .brand-name {
+        display: block;
+        font-size: 14px;
+        line-height: 1.2;
+        white-space: normal;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+      }
+      header .brand-name > :is(#brandName, .brand-title, [data-i18n="appName"]) {
+        display: inline;
+        white-space: normal;
+      }
+    }
   </style>
 </head>
 <body>
@@ -543,7 +610,7 @@
           <p class="brand-meta" data-i18n="brandMeta">Set sheet dimensions and label positions precisely</p>
         </div>
       </div>
-      <div class="header-actions">
+      <div class="header-actions" data-bk-actions>
         <details class="project-bar" id="projectDropZone">
           <summary data-i18n-title="projectTitle" data-i18n-aria-label="projectTitle" aria-label="作業ファイル" title="作業ファイル"><svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="project-label" data-i18n="projectTitle">作業ファイル</span><svg class="project-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
           <div class="project-content" data-i18n-aria-label="projectDropAria" aria-label="作業ファイルを開くまたは保存">
@@ -556,8 +623,8 @@
           <input id="projectFileInput" type="file" accept=".labelsheet.json,application/json" hidden>
           </div>
         </details>
-        <button class="language-button" id="languageButton" type="button" aria-label="英語に切り替え" title="英語に切り替え">EN</button>
-        <button class="header-icon-button" id="helpButton" type="button" data-i18n-title="helpTitle" data-i18n-aria-label="helpTitle" title="Help" aria-label="Help">
+        <button class="language-button" id="languageButton" type="button" aria-label="英語に切り替え" title="英語に切り替え" data-bk-action="language">EN</button>
+        <button class="header-icon-button" id="helpButton" type="button" data-i18n-title="helpTitle" data-i18n-aria-label="helpTitle" title="使い方と注意事項" aria-label="使い方と注意事項" data-bk-action="help" aria-haspopup="dialog" aria-controls="helpDialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 1 1 3.72 1.9c-.92.67-1.52 1.12-1.52 2.1"/><path d="M12 17h.01"/></svg>
         </button>
       </div>
@@ -986,7 +1053,7 @@
       <button class="button" id="imageFileFallbackButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="fileFallback">ファイルから選択</span></button>
     </div>
   </dialog>
-  <dialog id="helpDialog" aria-labelledby="helpTitle">
+  <dialog id="helpDialog" aria-labelledby="helpTitle" data-bk-panel="help">
     <div class="dialog-header"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" id="closeHelpButton" type="button" data-i18n-aria-label="close" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div>
     <div class="dialog-body">
       <!-- APP:HELP:BEGIN -->
@@ -1521,7 +1588,7 @@ SOFTWARE.</pre>
       const storageKeys={language:'labelSheetMaker.language',unit:'labelSheetMaker.unit',settings:'labelSheetMaker.settings.v1',presets:'labelSheetMaker.presets.v1',calibrationPresets:'labelSheetMaker.calibrationPresets.v1'};
       const translations={
         ja:{brandMeta:'用紙寸法とラベル位置を正確に設定',localBadge:'完全ローカル処理',stepPaper:'用紙',stepPaperDesc:'寸法と配置',stepLabel:'ラベル',stepLabelDesc:'1枚を編集',stepSheet:'シート',stepSheetDesc:'配置を確認',stepOutput:'出力',stepOutputDesc:'印刷用PDF',paperTitle:'用紙レイアウト',paperBody:'メーカー・品番または用紙寸法から選択します。',unitToggleLabel:'表示単位',presetLabel:'レイアウトプリセット',customPreset:'カスタム設定',savedPresetPrefix:'保存済み',saveLayout:'この用紙設定を保存',deleteSavedLayout:'保存設定を削除',paperSizeHeading:'用紙サイズ',paperSize:'用紙',customPaper:'カスタム',paperWidth:'用紙幅',paperHeight:'用紙高さ',labelGeometryHeading:'ラベル',labelWidth:'ラベル幅',labelHeight:'ラベル高さ',columns:'列数',rows:'行数',spacingHeading:'余白と間隔',leftMargin:'左余白',topMargin:'上余白',columnGap:'横間隔',rowGap:'縦間隔',rightMargin:'右余白',bottomMargin:'下余白',resetLayout:'標準レイアウトに戻す',nextStepTitle:'次はラベル内容の編集',nextStepBody:'用紙寸法が決まったら「ラベル」へ進み、固定文字や差し込みデータを配置します。',previewTitle:'シートプレビュー',previewBody:'実際の用紙比率に合わせてラベル位置を表示します。',previewAria:'ラベルシートのプレビュー',labelPlaceholderTitle:'ラベル編集',labelPlaceholderBody:'1枚のラベルへ文字やデータを配置する編集機能は次のマイルストーンで追加します。',sheetPlaceholderTitle:'シート配置',sheetPlaceholderBody:'使いかけ用紙の指定や複数ラベルの配置はv0.5.0で追加します。',outputPlaceholderTitle:'出力',outputPlaceholderBody:'印刷位置を補正してPDFを作成します。',buildInfo:'アプリ情報',appVersion:'バージョン',appLicense:'ライセンス',builtAt:'生成日時',licenseTextTitle:'ライセンス全文',helpTitle:'使い方と注意事項',helpBasicsTitle:'基本操作',helpStep1:'プリセットを選ぶか、用紙とラベルの寸法を入力します。',helpStep2:'シートプレビューで枚数と配置を確認します。右・下余白は入力値から自動計算されます。',helpStep3:'よく使う寸法は「この用紙設定を保存」から端末内に保存できます。',helpPrivacyTitle:'プライバシー',helpPrivacyBody:'入力した寸法や保存した用紙設定はブラウザー内で処理され、このアプリから外部サーバーへ送信されません。',helpNotesTitle:'注意事項',helpNote1:'スマホでは選択中の要素の操作バーや長押しメニューを使えます。スナップは切り替えでき、Altを押しながらドラッグすると一時的に無効になります。',helpNote2:'メーカー名・品番は公開寸法を参照した独自設定です。公式テンプレートではありません。印刷前に実物と位置合わせ用PDFを確認してください。',helpNote3:'ブラウザーのサイトデータを削除すると、端末内に保存した用紙設定も消える場合があります。',helpOffline:'配布用HTMLはネットワーク接続なしでも開ける構成です。',saveLayoutTitle:'用紙設定を保存',saveLayoutHelp:'現在の用紙寸法とラベル配置をこのブラウザーに保存します。',layoutName:'設定名',cancel:'キャンセル',save:'保存',close:'閉じる',confirmTitle:'確認',confirmAction:'実行する',deleteTitle:'保存した用紙設定を削除',deleteMessage:'「{name}」をこのブラウザーから削除します。元に戻せません。',delete:'削除する',saved:'用紙設定を保存しました',deleted:'保存した用紙設定を削除しました',resetDone:'標準レイアウトに戻しました',undo:'元に戻す',undone:'元に戻しました',storageUnavailable:'ブラウザー保存を利用できません。現在の編集は続けられます。',validLayout:'用紙内に {count} 面が収まっています。',invalidLayout:'用紙レイアウトを確認してください。',errHorizontal:'ラベルが用紙の右端を超えています。',errVertical:'ラベルが用紙の下端を超えています。',errValue:'寸法・余白・行列には有効な値を入力してください。',paperMetric:'用紙 {w} × {h} {unit}',labelMetric:'ラベル {w} × {h} {unit}',countMetric:'{count} 面'},
-        en:{brandMeta:'Set sheet dimensions and label positions precisely',localBadge:'Fully local processing',stepPaper:'Paper',stepPaperDesc:'Dimensions & grid',stepLabel:'Label',stepLabelDesc:'Edit one label',stepSheet:'Sheet',stepSheetDesc:'Check placement',stepOutput:'Output',stepOutputDesc:'Print PDF',paperTitle:'Paper layout',paperBody:'Choose by manufacturer, product code or dimensions.',unitToggleLabel:'Display unit',presetLabel:'Layout preset',customPreset:'Custom settings',savedPresetPrefix:'Saved',saveLayout:'Save this paper layout',deleteSavedLayout:'Delete saved layout',paperSizeHeading:'Paper size',paperSize:'Paper',customPaper:'Custom',paperWidth:'Paper width',paperHeight:'Paper height',labelGeometryHeading:'Labels',labelWidth:'Label width',labelHeight:'Label height',columns:'Columns',rows:'Rows',spacingHeading:'Margins & gaps',leftMargin:'Left margin',topMargin:'Top margin',columnGap:'Horizontal gap',rowGap:'Vertical gap',rightMargin:'Right margin',bottomMargin:'Bottom margin',resetLayout:'Reset to standard layout',nextStepTitle:'Next: edit label content',nextStepBody:'Once the sheet dimensions are set, open Label and place fixed text or merged data fields.',previewTitle:'Sheet preview',previewBody:'Labels are shown using the physical paper aspect ratio.',previewAria:'Label sheet preview',labelPlaceholderTitle:'Label editor',labelPlaceholderBody:'The editor for placing text and data on one label is planned for the next milestone.',sheetPlaceholderTitle:'Sheet placement',sheetPlaceholderBody:'Used-position selection and multi-label composition are planned for v0.5.0.',outputPlaceholderTitle:'Output',outputPlaceholderBody:'Adjust print position and create PDF output.',buildInfo:'About this app',appVersion:'Version',appLicense:'License',builtAt:'Built at',licenseTextTitle:'Full license text',helpTitle:'Usage & notes',helpBasicsTitle:'Basic usage',helpStep1:'Choose a preset, or enter the paper and label dimensions.',helpStep2:'Check the label count and positions in the sheet preview. Right and bottom margins are calculated automatically.',helpStep3:'Save frequently used dimensions locally with “Save this paper layout”.',helpPrivacyTitle:'Privacy',helpPrivacyBody:'Entered dimensions and saved layouts are processed in this browser and are not sent to an external server by this app.',helpNotesTitle:'Notes',helpNote1:'On mobile, use the action bar for selected elements or the long-press menu. Toggle snapping as needed, or hold Alt while dragging to temporarily disable it.',helpNote2:'Named presets use published dimensions; they are not official manufacturer templates. Check the actual sheet and calibration PDF before printing.',helpNote3:'Clearing browser site data may also remove layouts saved on this device.',helpOffline:'The distributed HTML is designed to open without a network connection.',saveLayoutTitle:'Save paper layout',saveLayoutHelp:'Save the current paper dimensions and label grid in this browser.',layoutName:'Layout name',cancel:'Cancel',save:'Save',close:'Close',confirmTitle:'Confirm',confirmAction:'Continue',deleteTitle:'Delete saved paper layout',deleteMessage:'Delete “{name}” from this browser? This cannot be undone.',delete:'Delete',saved:'Paper layout saved',deleted:'Saved paper layout deleted',resetDone:'Reset to the standard layout',undo:'Undo',undone:'Restored',storageUnavailable:'Browser storage is unavailable. You can continue editing this session.',validLayout:'{count} labels fit within the paper.',invalidLayout:'Check the paper layout.',errHorizontal:'Labels extend past the right edge of the paper.',errVertical:'Labels extend past the bottom edge of the paper.',errValue:'Enter valid dimensions, margins, rows, and columns.',paperMetric:'Paper {w} × {h} {unit}',labelMetric:'Label {w} × {h} {unit}',countMetric:'{count} labels'}
+        en:{brandMeta:'Set sheet dimensions and label positions precisely',localBadge:'Fully local processing',stepPaper:'Paper',stepPaperDesc:'Dimensions & grid',stepLabel:'Label',stepLabelDesc:'Edit one label',stepSheet:'Sheet',stepSheetDesc:'Check placement',stepOutput:'Output',stepOutputDesc:'Print PDF',paperTitle:'Paper layout',paperBody:'Choose by manufacturer, product code or dimensions.',unitToggleLabel:'Display unit',presetLabel:'Layout preset',customPreset:'Custom settings',savedPresetPrefix:'Saved',saveLayout:'Save this paper layout',deleteSavedLayout:'Delete saved layout',paperSizeHeading:'Paper size',paperSize:'Paper',customPaper:'Custom',paperWidth:'Paper width',paperHeight:'Paper height',labelGeometryHeading:'Labels',labelWidth:'Label width',labelHeight:'Label height',columns:'Columns',rows:'Rows',spacingHeading:'Margins & gaps',leftMargin:'Left margin',topMargin:'Top margin',columnGap:'Horizontal gap',rowGap:'Vertical gap',rightMargin:'Right margin',bottomMargin:'Bottom margin',resetLayout:'Reset to standard layout',nextStepTitle:'Next: edit label content',nextStepBody:'Once the sheet dimensions are set, open Label and place fixed text or merged data fields.',previewTitle:'Sheet preview',previewBody:'Labels are shown using the physical paper aspect ratio.',previewAria:'Label sheet preview',labelPlaceholderTitle:'Label editor',labelPlaceholderBody:'The editor for placing text and data on one label is planned for the next milestone.',sheetPlaceholderTitle:'Sheet placement',sheetPlaceholderBody:'Used-position selection and multi-label composition are planned for v0.5.0.',outputPlaceholderTitle:'Output',outputPlaceholderBody:'Adjust print position and create PDF output.',buildInfo:'About this app',appVersion:'Version',appLicense:'License',builtAt:'Built at',licenseTextTitle:'Full license text',helpTitle:'How to use & notes',helpBasicsTitle:'Basic usage',helpStep1:'Choose a preset, or enter the paper and label dimensions.',helpStep2:'Check the label count and positions in the sheet preview. Right and bottom margins are calculated automatically.',helpStep3:'Save frequently used dimensions locally with “Save this paper layout”.',helpPrivacyTitle:'Privacy',helpPrivacyBody:'Entered dimensions and saved layouts are processed in this browser and are not sent to an external server by this app.',helpNotesTitle:'Notes',helpNote1:'On mobile, use the action bar for selected elements or the long-press menu. Toggle snapping as needed, or hold Alt while dragging to temporarily disable it.',helpNote2:'Named presets use published dimensions; they are not official manufacturer templates. Check the actual sheet and calibration PDF before printing.',helpNote3:'Clearing browser site data may also remove layouts saved on this device.',helpOffline:'The distributed HTML is designed to open without a network connection.',saveLayoutTitle:'Save paper layout',saveLayoutHelp:'Save the current paper dimensions and label grid in this browser.',layoutName:'Layout name',cancel:'Cancel',save:'Save',close:'Close',confirmTitle:'Confirm',confirmAction:'Continue',deleteTitle:'Delete saved paper layout',deleteMessage:'Delete “{name}” from this browser? This cannot be undone.',delete:'Delete',saved:'Paper layout saved',deleted:'Saved paper layout deleted',resetDone:'Reset to the standard layout',undo:'Undo',undone:'Restored',storageUnavailable:'Browser storage is unavailable. You can continue editing this session.',validLayout:'{count} labels fit within the paper.',invalidLayout:'Check the paper layout.',errHorizontal:'Labels extend past the right edge of the paper.',errVertical:'Labels extend past the bottom edge of the paper.',errValue:'Enter valid dimensions, margins, rows, and columns.',paperMetric:'Paper {w} × {h} {unit}',labelMetric:'Label {w} × {h} {unit}',countMetric:'{count} labels'}
       };
       Object.assign(translations.ja,{
         brandMeta:'用紙寸法を合わせ、CSVデータをラベルへ差し込み',
