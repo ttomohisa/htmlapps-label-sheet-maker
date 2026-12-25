@@ -542,9 +542,9 @@ Physical printer alignment, paper feed tolerances, and scan reliability still re
 - This is display-only: keep the unfinished input, last committed layout, label elements, used slots, history, persistence, project-save and PDF guards unchanged. Correcting a draft restores the numeric measurement through the existing commit flow.
 - Apply the same behavior in Japanese/English and mm/in, and verify source, readable, root-download and restored self-extract variants.
 
-## App information and footer
+## About this app and footer
 
-- Hide only the informational page footer at the existing smartphone breakpoint (600px); preserve functional bottom navigation/actions and Help controls.
+- Hide only the informational page footer at 820px and below; preserve functional bottom navigation/actions and Help controls.
 - Keep the header free of version text. The desktop footer shows the version, MIT License and the app’s GitHub link.
 - The final disclosure in Help shows the version, license and UTC build time in both languages. The complete MIT license is available in a nested disclosure offline.
 
@@ -587,3 +587,11 @@ Label design templates are out of scope; users construct their own designs from 
 - New shape, non-default text color or new code kinds require schema 2. Existing schema 1 remains readable. Print preflight and mandatory barcode validation use the same input rules, skip excluded data rows, and warn about dimensions. EAN/UPC warnings use the general retail POS module-width range and scaled minimum bar heights, based on the actual bar area excluding HRI. Guard bars extend into the HRI area and digits are placed by format. ITF warning remains heuristic.
 
 Reference for retail symbol sizing: [GS1 Sweden size guide](https://gs1.se/en/guides/how-to-guides/size-guide/), [GS1 General Specifications](https://ref.gs1.org/standards/genspecs/), sections 5.2 and 5.12.3.1. Physical verification is required separately. Named paper layouts were rechecked against the linked A-one PDFs and HISAGO chart (page 2).
+
+## Offline application information
+
+- Keep the app title, language switch and Help in the header. Use the desktop footer for the version, the app license and the configured GitHub link. At 820 CSS pixels or less hide the informational footer, preserving controls and operational notices.
+- Finish Help with a collapsed **アプリ情報 / About this app** section. Show the same release version, a UTC build timestamp and the original license. Keep the source address readable offline. A repository link opens only at the user's request.
+- Copy only the public app name, version, build time, variant and source revision when available. If clipboard access fails, offer the same text for manual copying. Never read the clipboard or include file paths or user input in this operation.
+- Test both languages with a keyboard, a narrow viewport and a clean offline browser. Verify the last line of the license is reachable, Escape closes Help and keyboard focus returns to the trigger.
+- Keep `src/app-info.json` aligned with `LICENSE`, the repository configuration and the actual distributed components. The builder reads these files locally through `scripts/expand-app-info.ps1`. Review the original attribution, license, notice, applicable source and distribution terms before changing a component or its recorded digest. Bundled text hashes use UTF-8 without BOM, trimmed and with LF line endings.

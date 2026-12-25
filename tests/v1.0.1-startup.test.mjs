@@ -31,7 +31,7 @@ function boot(language, savedLanguage=null){
   const window={innerWidth:1360,innerHeight:900,matchMedia:()=>({matches:false}),addEventListener(){},scrollTo(){}};
   const context=vm.createContext({console,window,document,Element,HTMLElement:Element,HTMLInputElement:class extends Element{},HTMLSelectElement:class extends Element{},HTMLTextAreaElement:class extends Element{},navigator:{language},localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},requestAnimationFrame:fn=>frames.push(fn),getComputedStyle:()=>({paddingLeft:'34',paddingRight:'34',paddingTop:'34',paddingBottom:'34'}),setTimeout:()=>0,clearTimeout(){},setInterval:()=>1,clearInterval(){},Intl,Date,TextEncoder,TextDecoder,Uint8Array,Blob,URL,atob,btoa});
   let html=source.replace('__APP_CONFIG_JSON__',JSON.stringify(config)).replace('__BUILD_MANIFEST_JSON__','{"dependencies":[]}').replace('__EMBEDDED_ASSET_BUNDLE_JSON__','{"dependencies":{}}');
-  for(const [,attrs,body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)){if(/application\/(?:json|octet-stream)/.test(attrs))continue;vm.runInContext(body,context);}
+  for(const [,attrs,body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)){if(/application\/(?:json|octet-stream)|data-bk-info-actions/.test(attrs))continue;vm.runInContext(body,context);}
   while(frames.length)frames.shift()();
   return {ids,window,document,storage};
 }

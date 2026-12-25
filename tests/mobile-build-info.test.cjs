@@ -2,9 +2,9 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const html=fs.readFileSync(path.join(__dirname,'../src/index.template.html'),'utf8');
 test('About this app ends Help with the full repository license', () => {
   const help = html.match(/<dialog id="helpDialog"[^>]*>([\s\S]*?)<\/dialog>/)[1];
-  const about = help.slice(help.indexOf('<details class="build-details">'));
+  const about = help.slice(help.indexOf('<details data-bk-about class="build-details">'));
   assert.match(about, /data-i18n="buildInfo">アプリ情報</);
-  assert.match(about, /<\/pre>\s*<\/details>\s*<\/details>\s*<!-- APP:HELP:END -->\s*<\/div>\s*$/);
+  assert.match(about, /<\/pre>\s*<\/details>[\s\S]*?data-bk-copy[\s\S]*?<\/details>\s*<!-- APP:HELP:END -->\s*<\/div>\s*$/);
   const license = fs.readFileSync(path.join(__dirname, '../LICENSE'), 'utf8').replace(/\r\n/g, '\n').trim();
   assert.equal(about.match(/id="appLicenseText">([\s\S]*?)<\/pre>/)[1].replace(/\r\n/g, '\n'), license);
   for (const id of ['buildVersion', 'builtAt', 'appLicenseText']) {
