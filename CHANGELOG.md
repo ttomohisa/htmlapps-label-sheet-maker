@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2 - 2026-12-26
+
+- Keep label settings on screen after rotation and skip the invisible image field when tabbing.
+
 ## Unreleased
 
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
