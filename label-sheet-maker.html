@@ -148,7 +148,7 @@
     .next-card { margin-top:16px; padding:12px 0 0; border-top:1px solid var(--line); background:transparent; }
     .next-card strong { display:block; color:var(--accent); font-size:13px; }
     .next-card p { margin:3px 0 0; color:var(--muted); font-size:11px; }
-    .label-editor-grid { display:grid; grid-template-columns:minmax(190px,220px) minmax(380px,1fr) minmax(250px,290px); gap:16px; align-items:start; }
+    .label-editor-grid { display:grid; grid-template-columns:minmax(190px,220px) minmax(0,1fr) minmax(250px,290px); gap:16px; align-items:start; }
     .editor-side-panel,.label-canvas-panel { min-width:0; }
     .editor-side-panel { position:sticky; top:calc(var(--header-height) + 14px); max-height:calc(100dvh - var(--header-height) - 28px); overflow:auto; }
     .editor-tool-list { display:grid; gap:9px; }
@@ -838,7 +838,7 @@
             </div>
             <details class="editor-disclosure" id="elementListDetails"><summary><span data-i18n="elementList">要素一覧</span><span id="elementListCount" class="disclosure-count">0</span></summary><div id="elementList" class="element-list"></div></details>
             <input class="sr-only" id="imageFileInput" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp">
-            <input class="sr-only" id="imageFileFallbackInput" type="file">
+            <input class="sr-only" id="imageFileFallbackInput" type="file" hidden>
 
 
 
@@ -1033,7 +1033,7 @@
 
   <footer data-bk-footer>
     <div class="footer-inner">
-      <div class="footer-meta"><span id="footerVersion">v1.3.1</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div>
+      <div class="footer-meta"><span id="footerVersion">v1.3.2</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div>
       <a class="footer-link" href="https://github.com/ttomohisa/htmlapps-label-sheet-maker" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
     </div>
   </footer>
@@ -1139,7 +1139,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
         </details>
-        <div data-bk-info data-name="Label Sheet Maker" data-version="1.3.1" data-built="2026-12-25 08:05 UTC" data-revision="" data-variant="">
+        <div data-bk-info data-name="Label Sheet Maker" data-version="1.3.2" data-built="2026-12-26 02:18 UTC" data-revision="" data-variant="">
           <p class="bk-credit">Copyright (c) 2026 ttomohisa</p>
           <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-label-sheet-maker" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-label-sheet-maker</a></div>
           <div class="bk-actions">
@@ -1195,8 +1195,8 @@ The GitHub Actions workflows reference their respective GitHub-maintained action
   <script>
     (() => {
       'use strict';
-      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Label Sheet Maker","nameJa":"ラベルシート作成","slug":"label-sheet-maker","version":"1.3.1","description":"Create precise label sheets with local data merge, images, codes, used-position selection, print calibration, print-ready PDF output, portable project files, and a keyboard/touch-friendly label editor.","descriptionJa":"ラベル用紙を実寸で設定し、差し込みデータ・画像・コード・使いかけ位置・印刷補正を反映した印刷用PDFと作業ファイルを、操作しやすいラベル編集UIでブラウザー内に作成します。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-label-sheet-maker"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-25T08:05:21.8601858Z","app":{"name":"Label Sheet Maker","slug":"label-sheet-maker","version":"1.3.1"},"dependencies":[]};
+      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Label Sheet Maker","nameJa":"ラベルシート作成","slug":"label-sheet-maker","version":"1.3.2","description":"Create precise label sheets with local data merge, images, codes, used-position selection, print calibration, print-ready PDF output, portable project files, and a keyboard/touch-friendly label editor.","descriptionJa":"ラベル用紙を実寸で設定し、差し込みデータ・画像・コード・使いかけ位置・印刷補正を反映した印刷用PDFと作業ファイルを、操作しやすいラベル編集UIでブラウザー内に作成します。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-label-sheet-maker"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-26T02:18:34.6475213Z","app":{"name":"Label Sheet Maker","slug":"label-sheet-maker","version":"1.3.2"},"dependencies":[]};
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const blobUrls = new Set();
       const assetByteCache = new Map();
