@@ -237,6 +237,6 @@ Licensed under the [MIT License](LICENSE).
 
 In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard. Review the separate credits and licenses for bundled software or assets.
 
-## v1.3.2
+## Add an image with the keyboard
 
-Keep label settings on screen after rotation and skip the invisible image field when tabbing.
+Use Tab to reach Add image, then press Enter or Space. On a phone, select Choose a photo or Choose from files.

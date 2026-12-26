@@ -11,6 +11,11 @@ for (const id of [
   'textElementSettings','textStyleSection','imageElementSettings','imageFileName','imageFitSelect',
   'codeElementSettings','codeKindBadge','codeValueField','codeValueInput','codeValidation','showHumanTextToggle'
 ]) assert.match(source, new RegExp(`id=["']${id}["']`), `missing ${id}`);
+for (const id of ['imageFileInput', 'imageFileFallbackInput']) {
+  const inputs = source.match(new RegExp(`<input\\b[^>]*\\bid=["']${id}["'][^>]*>`, 'g')) || [];
+  assert.equal(inputs.length, 1, `expected a single ${id}`);
+  assert.match(inputs[0], /\shidden(?=[\s>])/, `${id} should only open via its visible button`);
+}
 assert.match(source, /BARCODE_MEDIA_CORE:BEGIN/);
 assert.match(source, /image\/png,image\/jpeg,image\/webp/);
 assert.match(source, /QRコードは株式会社デンソーウェーブの登録商標です。/);

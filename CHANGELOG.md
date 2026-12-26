@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.3 - 2026-12-26
+
+- Skip both internal image file inputs in the label editor. Version 1.3.2 only skipped the fallback input. Use Add image to open the desktop picker or the photo and file choices on a phone.
+
 ## 1.3.2 - 2026-12-26
 
 - Keep label settings on screen after rotation and skip the invisible image field when tabbing.

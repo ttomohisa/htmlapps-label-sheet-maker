@@ -599,3 +599,9 @@ Reference for retail symbol sizing: [GS1 Sweden size guide](https://gs1.se/en/gu
 ## v1.3.2 — Interaction requirements
 
 Keep label settings on screen after rotation and skip the invisible image field when tabbing.
+
+## v1.3.3 — Keyboard access to image selection
+
+- After adding text to a blank label with the element list collapsed, Tab moves from the list summary to Undo. Shift+Tab returns to the summary. Neither internal file input can receive Tab focus.
+- Enter or Space on Add image opens one image picker on desktop. On a phone the same action first opens the photo and file choices. Cancelling either picker keeps the current work intact.
+- Preserve local image formats, replacement geometry, mobile rotation and print output.

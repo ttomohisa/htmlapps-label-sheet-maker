@@ -14,6 +14,15 @@ async function prepareApp(page,width,label){
 }
 async function smoke(page,results,file){
  await page.locator('.app-mobile-bottom-bar [data-page="labelPage"]').click();await page.locator('#addTextButton').click();
+ for (const [button, input] of [['imagePhotoButton', 'imageFileInput'], ['imageFileFallbackButton', 'imageFileFallbackInput']]) {
+  await page.locator('#addImageButton').click();
+  const pendingPicker = page.waitForEvent('filechooser');
+  await page.locator('#' + button).click();
+  const picker = await pendingPicker;
+  assert.equal(await picker.element().getAttribute('id'), input);
+  await picker.setFiles([]);
+  assert.equal(await page.locator('#imageSourceDialog').isVisible(), false);
+ }
  await page.locator('.app-mobile-bottom-bar [data-page="outputPage"]').click();await page.locator('#outputFilename').fill('mobile-help-labels.pdf');
  await page.locator('#createPrintPdf').click();await page.locator('#outputResult').waitFor({state:'visible',timeout:40000});
  const pending=page.waitForEvent('download');await page.locator('#saveGeneratedPdf').click();const download=await pending;assert.equal(download.suggestedFilename(),'mobile-help-labels.pdf');
@@ -31,12 +40,23 @@ async function editorUsabilitySmoke(browser,results) {
   const nav=page.locator('#desktopStepNav');
   await nav.locator('[data-page="labelPage"]').click();
   await page.locator('#addTextButton').click();
+  // Only the visible controls should be stops in the label editor.
+  const summary = page.locator('#elementListDetails summary');
+  await summary.focus();
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'undoButton');
+  await page.keyboard.press('Shift+Tab');
+  assert.ok(await summary.evaluate(el => el === document.activeElement));
   await page.locator('#textContent').fill('Long text that does not fit in this tiny label frame');
   await page.locator('#elementWidth').fill('2');await page.locator('#elementWidth').press('Tab');
   await page.locator('#elementListDetails summary').click();
   assert.equal(await page.locator('#elementList button').count(),1);
   const png={name:'before.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aUPsAAAAASUVORK5CYII=','base64')};
-  const pick=page.waitForEvent('filechooser');await page.locator('#addImageButton').click();await (await pick).setFiles(png);
+  const pick = page.waitForEvent('filechooser');
+  await page.locator('#addImageButton').press('Enter');
+  const chooser = await pick;
+  assert.equal(await chooser.element().getAttribute('id'), 'imageFileInput');
+  await chooser.setFiles(png);
   await page.waitForFunction(()=>document.querySelector('#elementListCount').textContent==='2');
   const geom=async()=>Promise.all(['elementX','elementY','elementWidth','elementHeight'].map(id=>page.locator('#'+id).inputValue()));
   const before=await geom();
