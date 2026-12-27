@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.4 - 2026-12-27
+
+- The app name stays available as the main heading while you work. A named region makes it easier to navigate to actions for the selected element with assistive technology.
+
 ## 1.3.3 - 2026-12-26
 
 - Skip both internal image file inputs in the label editor. Version 1.3.2 only skipped the fallback input. Use Add image to open the desktop picker or the photo and file choices on a phone.

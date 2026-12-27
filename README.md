@@ -240,3 +240,7 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## Add an image with the keyboard
 
 Use Tab to reach Add image, then press Enter or Space. On a phone, select Choose a photo or Choose from files.
+
+## v1.3.4
+
+The app name stays available as the main heading while you work. A named region makes it easier to navigate to actions for the selected element with assistive technology.
