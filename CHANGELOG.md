@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.5 - 2027-01-01
+
+- Show only the settings that apply to the current print mode, text, code, or shape. Ignore edits from hidden fields so switching modes keeps the previous values.
+- Count blank and whitespace-only cells as one copy when applying a quantity column. Zero still skips the row. Invalid values leave all row quantities unchanged.
+- Update the Code 128 error, empty canvas instructions, and Japanese and English Help, including the Redo shortcut.
+
 ## 1.3.4 - 2026-12-27
 
 - The app name stays available as the main heading while you work. A named region makes it easier to navigate to actions for the selected element with assistive technology.
@@ -11,17 +17,12 @@
 ## 1.3.2 - 2026-12-26
 
 - Keep label settings on screen after rotation and skip the invisible image field when tabbing.
-
-## Unreleased
-
-- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
-- Add a version-only copy action with a manual fallback when clipboard access is denied.
+- Add Copy version info to Help, with a manual fallback when clipboard access is denied.
 
 ## 1.3.1 - 2026-12-02
 
 - Streamline table import and column placement, show sample values on field buttons, and preview records directly beside the label.
 - Preserve row quantities and preview position when import settings produce the same table. Reject header-only tables without replacing current data.
-
 - Move the header version to the desktop footer alongside the MIT license and GitHub link. Add the version, UTC build time and full MIT license to Help in both languages.
 
 ## 1.3.0 - 2026-11-25

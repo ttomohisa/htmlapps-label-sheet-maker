@@ -17,6 +17,7 @@ function boot(language, savedLanguage=null){
     get options(){return this.childNodes.filter(n=>n.tagName==='OPTION');}get children(){return this.childNodes;}
     setAttribute(key,value){this.attrs[key]=String(value);}getAttribute(key){return this.attrs[key]??null;}removeAttribute(key){delete this.attrs[key];}
     append(...children){this.childNodes.push(...children);for(const child of children)child.parentElement=this;}replaceChildren(...children){this.childNodes=[];this.append(...children);}
+    prepend(child){this.childNodes.unshift(child);child.parentElement=this;}
     addEventListener(type,fn){this.listeners.set(type,fn);}setCustomValidity(message){this.validationMessage=message;}
     closest(selector){return matches(this,selector)?this:this.parentElement?.closest(selector)||null;}
     querySelectorAll(selector){return this.childNodes.flatMap(child=>[...(matches(child,selector)?[child]:[]),...child.querySelectorAll(selector)]);}querySelector(selector){return this.querySelectorAll(selector)[0]||null;}
@@ -108,4 +109,52 @@ test('initial footer version and Japanese language switch match the config',()=>
   assert.match(button,/>EN<\/button>/);
   assert.match(button,/aria-label="英語に切り替え"/);
   assert.match(button,/title="英語に切り替え"/);
+});
+
+test('a quantity column defaults blank cells to one and rejects invalid columns atomically',()=>{
+  const {ids}=boot('en');
+  const fire=(id,type)=>ids.get(id).listeners.get(type)({target:ids.get(id)});
+  const change=(id,value)=>{ids.get(id).value=value;fire(id,'change');};
+  const apply=field=>{change('quantityColumn',field);fire('applyQuantityColumn','click');};
+  const copies=()=>['1','2','3','4'].map(row=>{
+    change('dataRowIndex',row);
+    return ids.get('rowQuantity').value;
+  });
+  change('dataModeSelect','merge');
+  ids.get('pasteDataInput').value=[
+    'name\tqty\tdecimal\tword\ttooMany\ttotal\tblank',
+    'Mug\t2\t0\t0\t0\t10000\t',
+    'Cup\t\t1.5\tabc\t10001\t\t',
+    'Plate\t0\t4\t4\t4\t0\t',
+    'Bowl\t \u3000 \t5\t5\t5\t0\t'
+  ].join('\n');
+  fire('pasteDataButton','click');
+  apply('qty');
+  const expected=['2','1','0','1'];
+  assert.deepEqual(copies(),expected);
+  for(const field of ['decimal','word','tooMany','total']){
+    apply(field);
+    assert.deepEqual(copies(),expected,field);
+  }
+  change('dataRowIndex','1');
+  change('rowQuantity','');
+  assert.deepEqual(copies(),expected,'manual entries still require an integer');
+  apply('blank');
+  assert.deepEqual(copies(),['1','1','1','1']);
+});
+
+for(const language of ['ja','en'])test(`${language}: label guidance and Code 128 errors describe current behavior`,()=>{
+  const {ids,document}=boot(language);
+  const copy=key=>document.querySelector(`[data-i18n="${key}"]`).textContent;
+  const japanese=language==='ja';
+  for(const key of ['editorEmptyBody','helpStep2','helpGeometry']){
+    assert.match(copy(key),japanese?/図形/:/shape/i,key);
+  }
+  assert.match(copy('helpBatch'),japanese?/空欄/:/blank/i);
+  assert.equal(copy('redo'),japanese?'やり直す':'Redo');
+  ids.get('addCode128Button').listeners.get('click')();
+  ids.get('codeValueInput').listeners.get('input')({target:{value:'日本語'}});
+  const error=ids.get('codeValidation').textContent;
+  assert.match(error,japanese?/印字可能なASCII/:/printable ASCII/);
+  assert.doesNotMatch(error,/v0\.4\.0/);
 });

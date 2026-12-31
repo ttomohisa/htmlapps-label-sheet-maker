@@ -84,6 +84,7 @@ test('keyboard help and editing controls have the expected structure',()=>{
   const help=html.match(/<!-- APP:HELP:BEGIN -->([\s\S]*?)<!-- APP:HELP:END -->/)[1];
   const main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)[0];
   assert.match(help,/class="keyboard-hint"/);
+  assert.match(help,/Ctrl\/Cmd \+ Shift \+ Z<\/kbd>\s*<span data-i18n="redo">/);
   assert.doesNotMatch(main,/class="keyboard-hint"|data-i18n="labelEditorBody"|data-i18n="editorToolNote"|id="labelCanvasTitle"/);
   for(const axis of ['hAlign','vAlign'])assert.equal([...main.matchAll(new RegExp('data-align-axis="'+axis+'"','g'))].length,3);
   assert.match(main,/class="geometry-center-actions"/);
