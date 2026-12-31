@@ -195,6 +195,89 @@ async function designLabelSmoke(browser,results){
  }
 }
 
+async function checkLabelFields(page, label) {
+  const field = async (id, visible) => {
+    const locator = page.locator('#' + id);
+    assert.equal(await locator.evaluate(el => el.hidden), !visible, label + ': ' + id + ' hidden flag');
+    assert.equal(await locator.isVisible(), visible, label + ': ' + id + ' visibility');
+  };
+  const editHidden = (selector, value) => page.locator(selector).evaluate((control, value) => {
+    control.value = value;
+    for (const type of ['input', 'change']) control.dispatchEvent(new Event(type, { bubbles: true }));
+  }, value);
+
+  await field('repeatCountField', true);
+  await field('textContentField', true);
+  await field('dataFieldSelectField', false);
+  await field('fieldPreviewBadge', false);
+  await field('minFontField', false);
+  await page.locator('#elementSourceType').press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'textContent', label);
+  await page.locator('#textContent').fill('Fixed');
+  await editHidden('#minFontSize', '5');
+  await page.locator('#autoFitToggle').check();
+  await field('minFontField', true);
+  assert.equal(await page.locator('#minFontSize').inputValue(), '6', label);
+  await page.locator('#autoFitToggle').uncheck();
+  await field('minFontField', false);
+
+  const mode = page.locator('#dataModeSelect');
+  await mode.selectOption('merge');
+  await field('repeatCountField', false);
+  await editHidden('#repeatCount', '8');
+  await mode.selectOption('repeat');
+  assert.equal(await page.locator('#repeatCount').inputValue(), '1', label);
+  await mode.selectOption('merge');
+  await page.locator('#pasteDataInput').fill('name\tqty\nMug\t2\nCup\t\nPlate\t0');
+  await page.locator('#pasteDataButton').click();
+  await page.locator('#elementSourceType').selectOption('field');
+  await field('dataFieldSelectField', true);
+  await field('textContentField', false);
+  await field('fieldPreviewBadge', true);
+  await editHidden('#textContent', 'Unexpected');
+  await page.locator('#elementSourceType').selectOption('fixed');
+  assert.equal(await page.locator('#textContent').inputValue(), 'Fixed', label);
+  await editHidden('#dataFieldSelect', 'qty');
+  await page.locator('#elementSourceType').selectOption('field');
+  assert.equal(await page.locator('#dataFieldSelect').inputValue(), 'name', label);
+  await page.locator('#quantityDetails summary').click();
+  await page.locator('#quantityColumn').selectOption('qty');
+  await page.locator('#applyQuantityColumn').click();
+  // The total is three both before and after applying the column. Check the actual labels.
+  assert.deepEqual(await page.locator('#sheetPreviewSvg [data-element-id] text').allTextContents(), ['Mug', 'Mug', 'Cup'], label);
+
+  await page.locator('#addQrButton').click();
+  await field('showHumanTextField', false);
+  await field('codeDataFieldSelectField', false);
+  await field('codeValueField', true);
+  const code = await page.locator('#codeValueInput').inputValue();
+  await page.locator('#codeSourceType').selectOption('field');
+  await field('codeDataFieldSelectField', true);
+  await field('codeValueField', false);
+  await editHidden('#codeValueInput', 'Unexpected');
+  await page.locator('#codeSourceType').selectOption('fixed');
+  assert.equal(await page.locator('#codeValueInput').inputValue(), code, label);
+  await page.locator('#addCode128Button').click();
+  await field('showHumanTextField', true);
+
+  for (const kind of ['rect', 'rounded', 'ellipse', 'line']) {
+    await page.locator('#shapeKindSelect').selectOption(kind);
+    await page.locator('#addShapeButton').click();
+    await field('shapeRadiusField', kind === 'rounded');
+    await field('shapeDirectionField', kind === 'line');
+    await field('shapeFillSettings', kind !== 'line');
+    await field('shapeStrokeToggleField', kind !== 'line');
+    await field('shapeFillField', false);
+    if (kind === 'rect') {
+      await editHidden('#shapeFillColor', '#ff0000');
+      await page.locator('#shapeFilled').check();
+      await field('shapeFillField', true);
+      assert.equal(await page.locator('#shapeFillColor').inputValue(), '#ffffff', label);
+    }
+  }
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), label + ': label editor width');
+}
+
 async function main() {
   const results = path.resolve(__dirname, '..', 'test-results', 'mobile-help');
   fs.mkdirSync(results, { recursive: true });
@@ -331,6 +414,7 @@ async function main() {
                   await control.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
                   await control.click();
                 }
+                if (width === 1360 || width === 390) await checkLabelFields(page, label);
               }
               if(step==='outputPage' && height>=500) {
                 await page.locator('#printCheckButton').click();
@@ -348,6 +432,9 @@ async function main() {
 
             await page.locator('#helpButton').click();
             const body = page.locator('#helpDialog .dialog-body');
+            assert.ok(await body.locator('.keyboard-hint kbd').evaluateAll(keys =>
+              keys.length > 0 && keys.every(key => key.getClientRects().length === 1)
+            ), label + ': keyboard shortcuts stay on one line each');
             assert.ok(await body.evaluate(el => el.lastElementChild.contains(document.querySelector('#buildVersion'))), label + ': build is final body child');
             assert.equal(await page.locator(buildSelector).count(), 1, label);
             assert.equal(await page.locator(buildSelector).isVisible(), true, label);

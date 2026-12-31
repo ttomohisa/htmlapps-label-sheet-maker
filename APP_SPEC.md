@@ -39,7 +39,7 @@ Japanese name: **ラベルシート作成**
 
 Repository: `ttomohisa/htmlapps-label-sheet-maker`
 
-Current development milestone: **v1.3.0 — Batch labels**
+Current development milestone: **v1.3.5 — Label settings and print quantities**
 
 ## 2. Product principles
 
@@ -609,3 +609,10 @@ Keep label settings on screen after rotation and skip the invisible image field 
 ## v1.3.4 — Interaction requirements
 
 The app name stays available as the main heading while you work. A named region makes it easier to navigate to actions for the selected element with assistive technology.
+
+## v1.3.5 — Label settings and print quantities
+
+- Show the repeat count only in repeat mode. For text and codes, show either the fixed value or the data field selector. Show minimum font size only with auto-fit enabled and human-readable text only for linear barcodes.
+- Show fill color only for filled shapes, corner radius only for rounded rectangles and line direction only for lines. Lines always have a stroke and have no fill controls.
+- Hidden settings must be absent from the layout and tab order. Ignore input and change events from hidden fields so switching modes preserves previous values. Check both languages at desktop and phone widths.
+- When applying a quantity column, an empty or whitespace-only cell means one copy. Zero skips the row. Validate the entire column before applying it. Invalid values or an excessive total leave all previous quantities intact. Manual entries and saved quantities still require integers.

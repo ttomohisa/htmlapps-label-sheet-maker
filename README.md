@@ -19,8 +19,10 @@ GitHub Pages delivers the initial HTML. After it loads, sheet geometry, label ed
 ## Features
 
 - **Define sheets by real dimensions** — Use A4, Letter, custom paper, or generic or manufacturer/product-code presets and adjust label size, rows, columns, margins, and gaps in mm or inches.
-- **Design one label directly on the canvas** — Add text, local PNG / JPEG / WebP images, QR codes, Code 128, and Code 39; move, resize, duplicate, reorder, delete, undo, and redo without leaving the editor.
+- **Design a label on the canvas** — Add text, shapes, and local PNG / JPEG / WebP images. Move, resize, duplicate, reorder, or delete elements with Undo and Redo. Turn on automatic text shrinking to fit long values.
+- **Add QR codes and barcodes** — Use fixed values or data fields for QR codes, Code 128, Code 39, JAN/EAN-13, JAN/EAN-8, UPC-A, and ITF.
 - **Merge local data into labels** — Load UTF-8, UTF-8 BOM, or Shift_JIS CSV / TSV files, drag and drop them, or paste spreadsheet-style table data and bind columns to text or code elements.
+- **Print batches** — Generate serial numbers and set copies per row manually or from a quantity column.
 - **Reuse partially used label sheets** — Mark already-used positions on the first sheet and fill only the remaining labels while preserving data order. Later pages are treated as fresh sheets.
 - **Calibrate print position** — Apply X/Y offsets in 0.1 mm steps, save named local calibration presets, and create a calibration PDF with outlines, center marks, and position numbers.
 - **Create print-ready PDFs locally** — Generate A4, Letter, or custom-size PDFs with a final page preview and explicit Actual Size / 100% printing guidance.
@@ -67,7 +69,7 @@ Python, Node.js, and a local web server are not required for the standard Window
 
 1. In **Paper**, choose a generic preset or set A4 / Letter / Custom dimensions. Enter label width and height, rows and columns, margins, and gaps.
 2. Check the live sheet preview and the calculated right / bottom margins.
-3. In **Label**, add text, images, QR codes, Code 128, or Code 39. Drag an element frame to move it and use the corner handles to resize it.
+3. In **Label**, add text, images, shapes, QR codes, or barcodes. Drag an element frame to move it and use the corner handles to resize it.
 4. For variable labels, open **Merge data**, load a CSV / TSV file or paste a table, then select the columns to place. Choose **View label** to go to the label preview.
 5. Switch preview rows to confirm how merged text and code values change.
 6. In **Sheet**, tap positions that have already been used on the first physical sheet. Labels are assigned only to remaining positions in order.
@@ -81,7 +83,7 @@ Built-in presets include generic dimensions and independent layouts based on pub
 ### Batch labels
 
 - Expand **Generate serial numbers** in Label and enter start, increment, count, minimum digits, prefix and suffix. Generate up to 10,000 non-negative serial numbers as a `serial` data column; existing merge data is replaced only after confirmation. Add the column as text or bind it to a QR/barcode field.
-- Expand **Copies per row** in merge mode. Set the current row's copies, or apply an integer quantity column to all rows. Zero excludes a row; the initial quantity is one. Invalid values leave previous quantities unchanged. Explicit quantities allow up to 10,000 copies per row and a total of 10,000 (or the original row count if larger). New data imports reset quantities.
+- Expand **Copies per row** in merge mode. Enter a whole number for the current row, or choose a quantity column and select **Apply column**. A blank or whitespace-only cell counts as one copy. Zero skips the row. If any value is invalid or the total exceeds the limit, all previous quantities stay in place. The limit is 10,000 copies per row and 10,000 in total (or the original row count if larger). New data imports start at one copy per row.
 - In Text style, enable **Shrink text to fit** and choose a minimum font size (4 pt or more). The same per-row layout is used in the editor, sheet and print PDF. Text that still does not fit at the minimum is flagged by the print check; review the final preview.
 - Choose from 20 generic A4/Letter layouts and 13 named A-one/HISAGO A4 layouts; check actual stock dimensions and margins before printing.
 - Projects using custom quantities, auto-fit, shapes, non-default text colors or new barcode formats use schema 2 so older versions cannot silently ignore the settings. v1.3.0 reads both schemas; projects without these features remain schema 1.
@@ -104,8 +106,9 @@ Built-in presets include generic dimensions and independent layouts based on pub
 ### Label editor controls
 
 - Click or tap an element to select it.
+- **Element settings** shows the controls for the selected element. Switch text or codes between a fixed value and a data field without losing the fixed value.
 - Drag the element frame to move it.
-- In **Element settings → Position & size**, use **Center horizontally** or **Center vertically** to center the selected frame on the label. Size, text alignment, and the other axis stay unchanged; Undo restores the previous position.
+- In **Element settings → Position & size**, use **Center X** or **Center Y** to center the selected frame horizontally or vertically on the label. Size, text alignment, and the other axis stay unchanged. Undo restores the previous position.
 - Drag a corner handle to resize it. Touch devices use a larger invisible hit target around each handle.
 - Double-click a fixed-text element on desktop to jump to the text field and select its full value.
 - Use the contextual canvas actions to edit, duplicate, move forward / backward, or delete the selection.
